@@ -1,0 +1,39 @@
+<section>
+  <h1 class="dashboard-title">{{ vm.title }}</h1>
+  <p class="text-muted">Large AngularJS v1 sample for modernization pipeline testing.</p>
+
+  <div class="dashboard-metrics">
+    <div class="dashboard-metric" ng-repeat="metric in vm.metrics">
+      <span>{{ metric.label }}</span>
+      <strong>{{ metric.value }}</strong>
+      <small>{{ metric.hint }}</small>
+    </div>
+  </div>
+
+  <div class="legacy-card">
+    <h3>Codebase Shape</h3>
+    <p>Domains: {{ vm.registryMetrics.domainCount }} / Features: {{ vm.registryMetrics.featureCount }}</p>
+  </div>
+
+  <div class="legacy-card">
+    <h3>Recent Activity</h3>
+    <table class="table table-condensed">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Area</th>
+          <th>Event</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="item in vm.recentActivity">
+          <td>{{ item.when }}</td>
+          <td>{{ item.area }}</td>
+          <td>{{ item.event }}</td>
+          <td><span class="legacy-status legacy-status-{{ item.status | lowercase }}">{{ item.status }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

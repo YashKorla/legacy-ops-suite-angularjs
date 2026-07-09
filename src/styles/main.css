@@ -1,0 +1,180 @@
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: #f3f5f7;
+  color: #263238;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-page {
+  align-items: center;
+  background: linear-gradient(135deg, #1f3b4d 0%, #486276 100%);
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-panel {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+  max-width: 420px;
+  padding: 28px;
+  width: 100%;
+}
+
+.legacy-shell {
+  min-height: 100vh;
+}
+
+.legacy-header {
+  align-items: center;
+  background: #263238;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 18px;
+}
+
+.legacy-brand {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.legacy-body {
+  display: flex;
+  min-height: calc(100vh - 52px);
+}
+
+.legacy-nav {
+  background: #fff;
+  border-right: 1px solid #d9e1e8;
+  flex: 0 0 270px;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+.legacy-main {
+  flex: 1;
+  min-width: 0;
+  padding: 18px;
+}
+
+.legacy-nav-section {
+  margin-bottom: 16px;
+}
+
+.legacy-nav-heading {
+  color: #607d8b;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 10px 0 6px;
+  text-transform: uppercase;
+}
+
+.legacy-nav a {
+  border-radius: 4px;
+  color: #29434e;
+  display: block;
+  padding: 6px 8px;
+  text-decoration: none;
+}
+
+.legacy-nav a:hover,
+.legacy-nav a:focus {
+  background: #edf3f7;
+}
+
+.legacy-card {
+  background: #fff;
+  border: 1px solid #d9e1e8;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  padding: 16px;
+}
+
+.legacy-toolbar {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.legacy-grid {
+  background: #fff;
+  border: 1px solid #d9e1e8;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.legacy-grid table {
+  margin-bottom: 0;
+}
+
+.legacy-status {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+}
+
+.legacy-status-active,
+.legacy-status-approved,
+.legacy-status-open {
+  background: #d9f2e5;
+  color: #176b3a;
+}
+
+.legacy-status-review,
+.legacy-status-pending,
+.legacy-status-draft {
+  background: #fff4cf;
+  color: #7d5a00;
+}
+
+.legacy-status-closed,
+.legacy-status-rejected,
+.legacy-status-archived {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.dashboard-metrics {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.dashboard-metric {
+  background: #fff;
+  border: 1px solid #d9e1e8;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.dashboard-metric strong {
+  display: block;
+  font-size: 26px;
+}
+
+@media (max-width: 900px) {
+  .legacy-body {
+    display: block;
+  }
+
+  .legacy-nav {
+    border-bottom: 1px solid #d9e1e8;
+    border-right: 0;
+    max-height: 320px;
+  }
+
+  .dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

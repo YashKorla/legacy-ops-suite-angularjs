@@ -1,0 +1,26 @@
+<div class="legacy-shell">
+  <header class="legacy-header">
+    <div class="legacy-brand">LegacyOps Suite</div>
+    <div>
+      <span>{{ shell.user.displayName }} / {{ shell.user.role }}</span>
+      <button class="btn btn-default btn-xs" type="button" ng-click="shell.logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="legacy-body">
+    <nav class="legacy-nav">
+      <a ui-sref="app.dashboard">Dashboard</a>
+      <div class="legacy-nav-section" ng-repeat="domain in shell.domains">
+        <div class="legacy-nav-heading">{{ domain.name }}</div>
+        <a ng-repeat="feature in domain.features | limitTo:6"
+           ui-sref="app.workbench({ domain: domain.key, feature: feature.key })">
+          {{ feature.name }}
+        </a>
+      </div>
+    </nav>
+
+    <main class="legacy-main">
+      <div ui-view></div>
+    </main>
+  </div>
+</div>

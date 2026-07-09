@@ -1,0 +1,42 @@
+<section class="legacy-generated-screen" ng-controller="HrCaseManagementController as vm">
+  <div class="legacy-toolbar">
+    <input class="form-control" ng-model="vm.query.q" placeholder="Search Case Management">
+    <select class="form-control" ng-model="vm.query.status">
+      <option value="all">All statuses</option>
+      <option value="open">Open</option>
+      <option value="review">Review</option>
+      <option value="approved">Approved</option>
+      <option value="closed">Closed</option>
+    </select>
+    <button class="btn btn-default" type="button" ng-click="vm.activate()">Refresh</button>
+    <button class="btn btn-primary" type="button" ng-click="vm.bulkApprove()">Bulk Approve</button>
+    <button class="btn btn-link" type="button" ng-click="vm.exportRows()">Export</button>
+  </div>
+
+  <div class="legacy-grid">
+    <table class="table table-condensed table-hover">
+      <thead>
+        <tr>
+          <th>Record</th>
+          <th>Owner</th>
+          <th>Status</th>
+          <th>Amount</th>
+          <th>Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="row in vm.rows" ng-click="vm.selectRecord(row, $event)" ng-class="{ active: vm.isSelected(row) }">
+          <td>{{ row.title }}</td>
+          <td>{{ row.owner }}</td>
+          <td>{{ row.status | hrCaseManagementLegacyLabel:'status' }}</td>
+          <td>{{ row.amount | currency }}</td>
+          <td>{{ row.updatedAt | date:'short' }}</td>
+          <td><button class="btn btn-xs btn-primary" type="button" ng-click="$event.stopPropagation(); vm.approve(row)">Approve</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hrCaseManagementPanel record="vm.activeRecord" options="{ extraTemplate: '<strong>Legacy extension slot</strong>' }"></hrCaseManagementPanel>
+</section>
