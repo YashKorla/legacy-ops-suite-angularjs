@@ -1,4 +1,4 @@
-<section class="legacy-generated-screen" ng-controller="ProcurementNotificationRulesController as vm">
+<section class="legacy-generated-screen variant-report-builder" ng-controller="ProcurementNotificationRulesController as vm">
   <div class="legacy-toolbar">
     <input class="form-control" ng-model="vm.query.q" placeholder="Search Notification Rules">
     <select class="form-control" ng-model="vm.query.status">
@@ -12,31 +12,57 @@
     <button class="btn btn-primary" type="button" ng-click="vm.bulkApprove()">Bulk Approve</button>
     <button class="btn btn-link" type="button" ng-click="vm.exportRows()">Export</button>
   </div>
-
-  <div class="legacy-grid">
-    <table class="table table-condensed table-hover">
-      <thead>
-        <tr>
-          <th>Record</th>
-          <th>Owner</th>
-          <th>Status</th>
-          <th>Amount</th>
-          <th>Updated</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr ng-repeat="row in vm.rows" ng-click="vm.selectRecord(row, $event)" ng-class="{ active: vm.isSelected(row) }">
-          <td>{{ row.title }}</td>
-          <td>{{ row.owner }}</td>
-          <td>{{ row.status | procurementNotificationRulesLegacyLabel:'status' }}</td>
-          <td>{{ row.amount | currency }}</td>
-          <td>{{ row.updatedAt | date:'short' }}</td>
-          <td><button class="btn btn-xs btn-primary" type="button" ng-click="$event.stopPropagation(); vm.approve(row)">Approve</button></td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div class="legacy-card">
+    <strong>Variant:</strong> {{ vm.uiVariant }} /
+    <strong>Service:</strong> {{ vm.serviceStyle }} /
+    <strong>Complexity:</strong> {{ vm.complexityScore }}
   </div>
-
-  <procurementNotificationRulesPanel record="vm.activeRecord" options="{ extraTemplate: '<strong>Legacy extension slot</strong>' }"></procurementNotificationRulesPanel>
+  <div class="legacy-report-builder">
+    <aside class="legacy-report-panel">
+      <h3>Dimensions</h3>
+      <label class="checkbox" ng-repeat="dimension in vm.complexity.reportDefinitions[0].dimensions">
+        <input type="checkbox" ng-checked="vm.reportSelection.dimensions.indexOf(dimension) >= 0" ng-click="vm.toggleReportDimension(dimension)"> {{ dimension }}
+      </label>
+      <h3>Measures</h3>
+      <label class="checkbox" ng-repeat="measure in vm.complexity.reportDefinitions[0].measures">
+        <input type="checkbox" ng-checked="vm.reportSelection.measures.indexOf(measure) >= 0" ng-click="vm.toggleReportMeasure(measure)"> {{ measure }}
+      </label>
+    </aside>
+    <main class="legacy-card">
+      <h3>Report Preview</h3>
+      <div class="legacy-pill-list">
+        <span class="legacy-pill" ng-repeat="dimension in vm.reportSelection.dimensions">{{ dimension }}</span>
+        <span class="legacy-pill" ng-repeat="measure in vm.reportSelection.measures">{{ measure }}</span>
+      </div>
+      <div class="legacy-grid">
+        <table class="table table-condensed table-hover">
+          <thead>
+            <tr>
+              <th>Record</th>
+              <th>Owner</th>
+              <th>Status</th>
+              <th>Amount</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="row in vm.rows" ng-click="vm.selectRecord(row, $event)" ng-class="{ active: vm.isSelected(row) }">
+              <td>{{ row.title }}</td>
+              <td>{{ row.owner }}</td>
+              <td>{{ row.status | procurementNotificationRulesLegacyLabel:'status' }}</td>
+              <td>{{ row.amount | currency }}</td>
+              <td>{{ row.updatedAt | date:'short' }}</td>
+              <td><button class="btn btn-xs btn-primary" type="button" ng-click="$event.stopPropagation(); vm.approve(row)">Approve</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+    <aside class="legacy-report-panel">
+      <h3>Definitions</h3>
+      <pre>{{ vm.complexity.reportDefinitions | json }}</pre>
+    </aside>
+  </div>
 </section>

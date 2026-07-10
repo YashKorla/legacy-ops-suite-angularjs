@@ -36,6 +36,25 @@ app.use(function addLegacyHeaders(req, res, next) {
   res.setHeader('X-Legacy-Server', 'LegacyOps-Mock');
   next();
 });
+app.use('/api', function simulateLegacyNetwork(req, res, next) {
+  const latency = Math.max(0, Math.min(Number(req.query.latency || 0), 5000));
+
+  if (req.query.fail === '1') {
+    res.status(503).json({
+      message: 'Simulated legacy integration failure.',
+      code: 'LEGACY_SIMULATED_FAILURE',
+      path: req.path
+    });
+    return;
+  }
+
+  if (latency > 0) {
+    setTimeout(next, latency);
+    return;
+  }
+
+  next();
+});
 
 app.post('/api/auth/login', function login(req, res) {
   const username = req.body && req.body.username ? String(req.body.username) : 'modernizer';
@@ -86,6 +105,18 @@ app.get('/api/:domain/:feature', function listRecords(req, res) {
     page,
     pageSize
   });
+});
+
+app.get('/api/:domain/:feature/complexity', function getComplexityModel(req, res) {
+  const key = `${req.params.domain}:${req.params.feature}`;
+  const model = fixtures.complexityModels && fixtures.complexityModels[key];
+
+  if (!model) {
+    res.status(404).json({ message: 'Complexity model not found.' });
+    return;
+  }
+
+  res.json(model);
 });
 
 app.get('/api/:domain/:feature/:id', function getRecord(req, res) {

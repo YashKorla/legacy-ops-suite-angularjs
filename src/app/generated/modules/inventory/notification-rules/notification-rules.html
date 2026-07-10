@@ -1,4 +1,4 @@
-<section class="legacy-generated-screen" ng-controller="InventoryNotificationRulesController as vm">
+<section class="legacy-generated-screen variant-multi-step-wizard" ng-controller="InventoryNotificationRulesController as vm">
   <div class="legacy-toolbar">
     <input class="form-control" ng-model="vm.query.q" placeholder="Search Notification Rules">
     <select class="form-control" ng-model="vm.query.status">
@@ -12,31 +12,32 @@
     <button class="btn btn-primary" type="button" ng-click="vm.bulkApprove()">Bulk Approve</button>
     <button class="btn btn-link" type="button" ng-click="vm.exportRows()">Export</button>
   </div>
-
-  <div class="legacy-grid">
-    <table class="table table-condensed table-hover">
-      <thead>
-        <tr>
-          <th>Record</th>
-          <th>Owner</th>
-          <th>Status</th>
-          <th>Amount</th>
-          <th>Updated</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr ng-repeat="row in vm.rows" ng-click="vm.selectRecord(row, $event)" ng-class="{ active: vm.isSelected(row) }">
-          <td>{{ row.title }}</td>
-          <td>{{ row.owner }}</td>
-          <td>{{ row.status | inventoryNotificationRulesLegacyLabel:'status' }}</td>
-          <td>{{ row.amount | currency }}</td>
-          <td>{{ row.updatedAt | date:'short' }}</td>
-          <td><button class="btn btn-xs btn-primary" type="button" ng-click="$event.stopPropagation(); vm.approve(row)">Approve</button></td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div class="legacy-card">
+    <strong>Variant:</strong> {{ vm.uiVariant }} /
+    <strong>Service:</strong> {{ vm.serviceStyle }} /
+    <strong>Complexity:</strong> {{ vm.complexityScore }}
   </div>
-
-  <inventoryNotificationRulesPanel record="vm.activeRecord" options="{ extraTemplate: '<strong>Legacy extension slot</strong>' }"></inventoryNotificationRulesPanel>
+  <div class="legacy-wizard-panel">
+    <div class="legacy-wizard-steps">
+      <span class="legacy-wizard-step" ng-repeat="step in vm.complexity.wizardSteps" ng-class="{ active: $index === vm.activeWizardStep }" ng-click="vm.setWizardStep($index)">
+        {{ step.sequence }}. {{ step.label }}
+      </span>
+    </div>
+    <div class="row">
+      <div class="col-sm-7">
+        <h3>{{ vm.complexity.wizardSteps[vm.activeWizardStep].label }}</h3>
+        <p>{{ vm.complexity.wizardSteps[vm.activeWizardStep].description }}</p>
+        <div class="form-group" ng-repeat="field in vm.complexity.wizardSteps[vm.activeWizardStep].fields">
+          <label>{{ field.label }}</label>
+          <input class="form-control" ng-model="vm.activeRecord[field.key]" placeholder="{{ field.label }}">
+        </div>
+        <button class="btn btn-default" type="button" ng-click="vm.previousWizardStep()">Previous</button>
+        <button class="btn btn-primary" type="button" ng-click="vm.nextWizardStep()">Next</button>
+      </div>
+      <div class="col-sm-5">
+        <inventory-notification-rules-panel record="vm.activeRecord"></inventory-notification-rules-panel>
+      </div>
+    </div>
+  </div>
 </section>

@@ -12,6 +12,8 @@
       var service = $injector.get(context.serviceName);
 
       vm.context = context;
+      vm.templateUrl = context.templateUrl;
+      vm.uiVariant = context.uiVariant || 'data-grid-drawer';
       vm.permissions = PermissionService.allowedActions();
       vm.query = {
         q: '',

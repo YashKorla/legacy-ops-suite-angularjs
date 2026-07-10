@@ -66,14 +66,35 @@ async function main() {
     await page.fill('input[name="password"]', 'password');
     await page.click('button[type="submit"]');
     await page.waitForSelector('.dashboard-title', { timeout: 10000 });
-    await page.click('.legacy-nav-section a');
-    await page.waitForSelector('.workbench-title', { timeout: 10000 });
-    await page.waitForSelector('.legacy-grid tbody tr', { timeout: 10000 });
+
+    const variantChecks = [
+      ['crm', 'account-profile', '.variant-data-grid-drawer .legacy-detail-drawer'],
+      ['crm', 'case-management', '.variant-multi-step-wizard .legacy-wizard-panel'],
+      ['crm', 'contact-center', '.variant-kanban-workflow .legacy-kanban-board'],
+      ['crm', 'campaign-review', '.variant-tree-detail .legacy-tree-layout'],
+      ['crm', 'territory-planning', '.variant-report-builder .legacy-report-builder'],
+      ['crm', 'service-calendar', '.variant-modal-approval .legacy-open-modal']
+    ];
+
+    for (const [domain, feature, selector] of variantChecks) {
+      await page.evaluate(([nextDomain, nextFeature]) => {
+        window.location.hash = `!/workbench/${nextDomain}/${nextFeature}`;
+      }, [domain, feature]);
+      await page.waitForFunction(([nextDomain, nextFeature]) => {
+        return window.location.hash.indexOf(`/workbench/${nextDomain}/${nextFeature}`) >= 0;
+      }, [domain, feature], { timeout: 10000 });
+      await page.waitForSelector('.workbench-title', { timeout: 10000 });
+      await page.waitForSelector(selector, { timeout: 10000 });
+    }
+
+    await page.click('.variant-modal-approval .legacy-open-modal');
+    await page.waitForSelector('.modal-title', { timeout: 10000 });
+    await page.click('.modal-footer .btn-default');
 
     const title = await page.textContent('.workbench-title');
     await browser.close();
 
-    console.log(`Smoke test passed: ${title.trim()}`);
+    console.log(`Smoke test passed with V2 variants: ${title.trim()}`);
   } finally {
     server.kill();
   }

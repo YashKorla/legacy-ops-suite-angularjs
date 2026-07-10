@@ -103,6 +103,32 @@ const owners = [
 
 const statuses = ['open', 'review', 'approved', 'closed', 'draft', 'pending'];
 
+const uiVariants = [
+  'data-grid-drawer',
+  'multi-step-wizard',
+  'kanban-workflow',
+  'tree-detail',
+  'audit-timeline',
+  'report-builder',
+  'permission-matrix',
+  'calendar-scheduler',
+  'import-preview',
+  'modal-approval'
+];
+
+const serviceStyles = [
+  'http-cached',
+  'resource-adapter',
+  'hybrid-resource',
+  'batch-http',
+  'event-sourced'
+];
+
+const roleNames = ['Admin', 'Manager', 'Analyst', 'Auditor', 'Read Only'];
+const actionNames = ['Read', 'Create', 'Update', 'Delete', 'Approve', 'Export', 'Override'];
+const reportDimensions = ['Region', 'Owner', 'Status', 'Priority', 'Source System', 'Business Unit'];
+const reportMeasures = ['Amount', 'Aging Days', 'SLA Hours', 'Risk Score', 'Exception Count'];
+
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
@@ -133,10 +159,46 @@ function json(value) {
   return JSON.stringify(value);
 }
 
+function directiveElementName(domain, feature) {
+  return `${domain.key}-${feature.key}-panel`;
+}
+
+function variantAt(domainIndex, featureIndex) {
+  return uiVariants[(domainIndex * featureBlueprints.length + featureIndex) % uiVariants.length];
+}
+
+function serviceStyleAt(domainIndex, featureIndex) {
+  return serviceStyles[(domainIndex + featureIndex) % serviceStyles.length];
+}
+
+function routeDepthFor(domainIndex, featureIndex) {
+  return 1 + ((domainIndex + featureIndex) % 4);
+}
+
+function complexityScoreFor(domainIndex, featureIndex, uiVariant, serviceStyle) {
+  return 50 + (domainIndex + 1) * 4 + (featureIndex + 1) * 3 + uiVariants.indexOf(uiVariant) * 5 + serviceStyles.indexOf(serviceStyle) * 4;
+}
+
+function emptyComplexityModelSource() {
+  return `{
+          treeNodes: [],
+          calendarEvents: [],
+          reportDefinitions: [],
+          importBatches: [],
+          auditTrail: [],
+          workflowLanes: [],
+          permissionMatrix: [],
+          wizardSteps: [],
+          gridColumns: [],
+          integrationChecks: []
+        }`;
+}
+
 function serviceSource(domain, feature) {
   const domainPascal = pascalCase(domain.key);
   const featurePascal = pascalCase(feature.key);
   const serviceName = `${domainPascal}${featurePascal}LegacyService`;
+  const resourceAdapterName = `${domainPascal}${featurePascal}ResourceAdapter`;
   const eventPrefix = `${domain.key}.${feature.key}`;
   const fieldLines = generatedFields.map((field, index) => {
     return `        { key: ${json(field)}, label: ${json(titleCase(field.replace(/([A-Z])/g, '-$1').toLowerCase()))}, required: ${index % 3 === 0}, locked: ${index % 5 === 0}, weight: ${index + 1} }`;
@@ -155,7 +217,8 @@ function serviceSource(domain, feature) {
     '$filter',
     'ApiClient',
     'EventBus',
-    function ${serviceName}($q, $timeout, $cacheFactory, $filter, ApiClient, EventBus) {
+    '${resourceAdapterName}',
+    function ${serviceName}($q, $timeout, $cacheFactory, $filter, ApiClient, EventBus, ${resourceAdapterName}) {
       var cache = $cacheFactory.get('${serviceName}Cache') || $cacheFactory('${serviceName}Cache');
       var apiPath = '/${domain.key}/${feature.key}';
       var legacyFieldMap = [
@@ -172,7 +235,13 @@ ${stepLines}
         currency: 'USD',
         retryLimit: 2,
         staleAfterMinutes: 45,
-        auditCode: ${json(legacyCode(domain, feature, 1))}
+        auditCode: ${json(legacyCode(domain, feature, 1))},
+        uiVariant: ${json(feature.uiVariant)},
+        serviceStyle: ${json(feature.serviceStyle)},
+        routeDepth: ${feature.routeDepth},
+        usesModal: ${feature.usesModal},
+        usesResource: ${feature.usesResource},
+        complexityScore: ${feature.complexityScore}
       };
 
       function clone(value) {
@@ -244,6 +313,55 @@ ${stepLines}
             query: query
           });
           return clone(normalized);
+        });
+      }
+
+      function resourcePreview(options) {
+        if (!defaults.usesResource) {
+          return $q.when({
+            style: defaults.serviceStyle,
+            resourceEnabled: false,
+            items: []
+          });
+        }
+
+        return ${resourceAdapterName}.list(buildQuery(options)).then(function normalizeResourceList(response) {
+          var normalized = normalizeList(response);
+          normalized.resourceEnabled = true;
+          normalized.style = defaults.serviceStyle;
+          return normalized;
+        });
+      }
+
+      function complexityModel(options) {
+        var query = buildQuery(options);
+        return ApiClient.get(apiPath + '/complexity', { params: query }).then(function normalizeModel(model) {
+          model = angular.extend(${emptyComplexityModelSource()}, model || {});
+          model.metadata = angular.extend({}, model.metadata || {}, {
+            uiVariant: defaults.uiVariant,
+            serviceStyle: defaults.serviceStyle,
+            routeDepth: defaults.routeDepth,
+            usesModal: defaults.usesModal,
+            usesResource: defaults.usesResource,
+            complexityScore: defaults.complexityScore
+          });
+          return model;
+        }, function fallbackModel() {
+          return ${emptyComplexityModelSource()};
+        });
+      }
+
+      function variantMetadata() {
+        return angular.copy({
+          domain: defaults.domain,
+          feature: defaults.feature,
+          ownerGroup: defaults.ownerGroup,
+          uiVariant: defaults.uiVariant,
+          serviceStyle: defaults.serviceStyle,
+          routeDepth: defaults.routeDepth,
+          usesModal: defaults.usesModal,
+          usesResource: defaults.usesResource,
+          complexityScore: defaults.complexityScore
         });
       }
 
@@ -362,7 +480,8 @@ ${stepLines}
           feature: defaults.feature,
           rows: (records || []).map(normalizeRecord),
           rules: validationRules(),
-          workflow: workflowDefinition()
+          workflow: workflowDefinition(),
+          variant: variantMetadata()
         };
       }
 
@@ -377,7 +496,10 @@ ${stepLines}
         workflowDefinition: workflowDefinition,
         exportSnapshot: exportSnapshot,
         normalizeRecord: normalizeRecord,
-        buildAuditEnvelope: buildAuditEnvelope
+        buildAuditEnvelope: buildAuditEnvelope,
+        complexityModel: complexityModel,
+        resourcePreview: resourcePreview,
+        variantMetadata: variantMetadata
       };
     }
   ]);
@@ -390,6 +512,9 @@ function controllerSource(domain, feature) {
   const featurePascal = pascalCase(feature.key);
   const controllerName = `${domainPascal}${featurePascal}Controller`;
   const serviceName = `${domainPascal}${featurePascal}LegacyService`;
+  const rulesName = `${domainPascal}${featurePascal}Rules`;
+  const metaName = `${domainPascal}${featurePascal}ComplexityMeta`;
+  const flagsName = `${domainPascal}${featurePascal}RuntimeFlags`;
   const stateLines = statuses.map((status, index) => {
     return `        ${status}: { label: ${json(titleCase(status))}, ordinal: ${index + 1}, visible: true, count: 0 }`;
   }).join(',\n');
@@ -400,12 +525,17 @@ function controllerSource(domain, feature) {
   angular.module('legacyOps').controller('${controllerName}', [
     '$scope',
     '$rootScope',
+    '$q',
     '$filter',
     '$timeout',
+    '$uibModal',
     '${serviceName}',
+    '${rulesName}',
+    '${metaName}',
+    '${flagsName}',
     'PermissionService',
     'EventBus',
-    function ${controllerName}($scope, $rootScope, $filter, $timeout, ${serviceName}, PermissionService, EventBus) {
+    function ${controllerName}($scope, $rootScope, $q, $filter, $timeout, $uibModal, ${serviceName}, ${rulesName}, ${metaName}, ${flagsName}, PermissionService, EventBus) {
       var vm = this;
       var pendingSearch = null;
       var unbinders = [];
@@ -415,9 +545,27 @@ function controllerSource(domain, feature) {
       vm.featureKey = ${json(feature.key)};
       vm.featureName = ${json(feature.name)};
       vm.ownerGroup = ${json(domain.owner)};
+      vm.uiVariant = ${json(feature.uiVariant)};
+      vm.serviceStyle = ${json(feature.serviceStyle)};
+      vm.complexityScore = ${feature.complexityScore};
+      vm.routeDepth = ${feature.routeDepth};
+      vm.legacyRules = ${rulesName}.all();
+      vm.complexityMeta = ${metaName};
+      vm.runtimeFlags = ${flagsName};
       vm.rows = [];
       vm.selectedRows = [];
       vm.activeRecord = null;
+      vm.activeTreeNode = null;
+      vm.activeWizardStep = 0;
+      vm.reportSelection = {
+        dimensions: [],
+        measures: []
+      };
+      vm.complexity = ${emptyComplexityModelSource()};
+      vm.resourcePreview = {
+        resourceEnabled: false,
+        items: []
+      };
       vm.error = null;
       vm.busy = false;
       vm.lastRefreshedAt = null;
@@ -445,15 +593,26 @@ ${stateLines}
 
       vm.activate = function activate() {
         vm.busy = true;
-        return ${serviceName}.list(vm.query).then(function assignRows(response) {
+        return $q.all([
+          ${serviceName}.list(vm.query),
+          ${serviceName}.complexityModel(vm.query),
+          ${serviceName}.resourcePreview(vm.query)
+        ]).then(function assignRows(results) {
+          var response = results[0];
+          vm.complexity = results[1] || ${emptyComplexityModelSource()};
+          vm.resourcePreview = results[2] || { resourceEnabled: false, items: [] };
           vm.rows = response.items;
           vm.total = response.total;
-          vm.activeRecord = vm.rows.length ? vm.rows[0] : null;
+          vm.activeRecord = vm.activeRecord || (vm.rows.length ? vm.rows[0] : null);
+          vm.activeTreeNode = vm.activeTreeNode || (vm.complexity.treeNodes.length ? vm.complexity.treeNodes[0] : null);
+          initializeReportSelection();
           rebuildStatusBuckets(vm.rows);
           vm.lastRefreshedAt = new Date().toISOString();
           EventBus.publish('${domain.key}.${feature.key}.controller.activated', {
             count: vm.rows.length,
-            total: vm.total
+            total: vm.total,
+            uiVariant: vm.uiVariant,
+            serviceStyle: vm.serviceStyle
           });
         }, function handleLoadError(error) {
           vm.error = error.message || 'Unable to load ${feature.name}.';
@@ -533,6 +692,78 @@ ${stateLines}
         return snapshot;
       };
 
+      vm.setWizardStep = function setWizardStep(index) {
+        vm.activeWizardStep = Math.max(0, Math.min(index, vm.complexity.wizardSteps.length - 1));
+      };
+
+      vm.nextWizardStep = function nextWizardStep() {
+        vm.setWizardStep(vm.activeWizardStep + 1);
+      };
+
+      vm.previousWizardStep = function previousWizardStep() {
+        vm.setWizardStep(vm.activeWizardStep - 1);
+      };
+
+      vm.selectTreeNode = function selectTreeNode(node) {
+        vm.activeTreeNode = node;
+        EventBus.publish('${domain.key}.${feature.key}.tree.selected', node);
+      };
+
+      vm.moveCard = function moveCard(record, lane) {
+        record.status = lane.status;
+        return ${serviceName}.transition(record, lane.status).then(function afterMove(updated) {
+          vm.activeRecord = updated;
+          return vm.activate();
+        });
+      };
+
+      vm.toggleReportDimension = function toggleReportDimension(dimension) {
+        toggleValue(vm.reportSelection.dimensions, dimension);
+      };
+
+      vm.toggleReportMeasure = function toggleReportMeasure(measure) {
+        toggleValue(vm.reportSelection.measures, measure);
+      };
+
+      vm.previewImportBatch = function previewImportBatch(batch) {
+        vm.activeImportBatch = batch;
+        EventBus.publish('${domain.key}.${feature.key}.import.previewed', batch);
+      };
+
+      vm.openApprovalModal = function openApprovalModal(record) {
+        vm.activeRecord = record || vm.activeRecord;
+        return $uibModal.open({
+          animation: true,
+          size: 'lg',
+          template:
+            '<div class="modal-header">' +
+            '  <h3 class="modal-title">Nested Approval - ${feature.name}</h3>' +
+            '</div>' +
+            '<div class="modal-body">' +
+            '  <p>Approving {{ modal.record.title }} through a generated nested modal flow.</p>' +
+            '  <div class="legacy-modal-backdrop-note">Service style: ${feature.serviceStyle}; variant: ${feature.uiVariant}</div>' +
+            '  <pre>{{ modal.record | json }}</pre>' +
+            '</div>' +
+            '<div class="modal-footer">' +
+            '  <button class="btn btn-default" type="button" ng-click="modal.cancel()">Cancel</button>' +
+            '  <button class="btn btn-primary legacy-confirm-approval" type="button" ng-click="modal.approve()">Approve</button>' +
+            '</div>',
+          controller: ['$uibModalInstance', function GeneratedApprovalModalController($uibModalInstance) {
+            var modal = this;
+            modal.record = angular.copy(vm.activeRecord);
+            modal.cancel = function cancel() {
+              $uibModalInstance.dismiss('cancel');
+            };
+            modal.approve = function approve() {
+              $uibModalInstance.close(modal.record);
+            };
+          }],
+          controllerAs: 'modal'
+        }).result.then(function approveFromModal(record) {
+          return vm.approve(record);
+        });
+      };
+
       function toggleSelected(record) {
         var existing = vm.selectedRows.filter(function selected(row) {
           return row.id === record.id;
@@ -544,6 +775,26 @@ ${stateLines}
           });
         } else {
           vm.selectedRows.push(record);
+        }
+      }
+
+      function toggleValue(list, value) {
+        var index = list.indexOf(value);
+        if (index >= 0) {
+          list.splice(index, 1);
+        } else {
+          list.push(value);
+        }
+      }
+
+      function initializeReportSelection() {
+        if (!vm.reportSelection.dimensions.length && vm.complexity.reportDefinitions.length) {
+          vm.reportSelection.dimensions = vm.complexity.reportDefinitions[0].dimensions.slice(0, 2);
+          vm.reportSelection.measures = vm.complexity.reportDefinitions[0].measures.slice(0, 2);
+        }
+
+        if (!vm.activeImportBatch && vm.complexity.importBatches.length) {
+          vm.activeImportBatch = vm.complexity.importBatches[0];
         }
       }
 
@@ -830,14 +1081,290 @@ ${statusLines}
 `;
 }
 
+function resourceAdapterSource(domain, feature) {
+  const domainPascal = pascalCase(domain.key);
+  const featurePascal = pascalCase(feature.key);
+  const adapterName = `${domainPascal}${featurePascal}ResourceAdapter`;
+
+  return `(function define${adapterName}(angular) {
+  'use strict';
+
+  angular.module('legacyOps').factory('${adapterName}', [
+    '$resource',
+    '$q',
+    'APP_SETTINGS',
+    function ${adapterName}($resource, $q, APP_SETTINGS) {
+      var endpoint = $resource(APP_SETTINGS.apiBaseUrl + '/:domain/:feature/:id', {
+        domain: '${domain.key}',
+        feature: '${feature.key}',
+        id: '@id'
+      }, {
+        list: {
+          method: 'GET'
+        },
+        update: {
+          method: 'PUT'
+        },
+        approve: {
+          method: 'POST',
+          url: APP_SETTINGS.apiBaseUrl + '/:domain/:feature/:id/approve'
+        },
+        complexity: {
+          method: 'GET',
+          url: APP_SETTINGS.apiBaseUrl + '/:domain/:feature/complexity'
+        }
+      });
+
+      function plain(value) {
+        return angular.fromJson(angular.toJson(value || {}));
+      }
+
+      function unwrap(resourceResult) {
+        if (!resourceResult || !resourceResult.$promise) {
+          return $q.when(plain(resourceResult));
+        }
+
+        return resourceResult.$promise.then(function resolveResource(response) {
+          return plain(response);
+        });
+      }
+
+      function list(query) {
+        return unwrap(endpoint.list(angular.extend({}, query || {}, {
+          domain: '${domain.key}',
+          feature: '${feature.key}'
+        })));
+      }
+
+      function get(id) {
+        if (!id) {
+          return $q.reject({ message: 'A record id is required for the resource adapter.' });
+        }
+        return unwrap(endpoint.get({
+          domain: '${domain.key}',
+          feature: '${feature.key}',
+          id: id
+        }));
+      }
+
+      function save(record) {
+        record = angular.copy(record || {});
+        if (record.id) {
+          return unwrap(endpoint.update({
+            domain: '${domain.key}',
+            feature: '${feature.key}',
+            id: record.id
+          }, record));
+        }
+
+        return unwrap(endpoint.save({
+          domain: '${domain.key}',
+          feature: '${feature.key}'
+        }, record));
+      }
+
+      function approve(record) {
+        return unwrap(endpoint.approve({
+          domain: '${domain.key}',
+          feature: '${feature.key}',
+          id: record.id
+        }, record));
+      }
+
+      function complexity(query) {
+        return unwrap(endpoint.complexity(angular.extend({}, query || {}, {
+          domain: '${domain.key}',
+          feature: '${feature.key}'
+        })));
+      }
+
+      return {
+        adapterType: 'ngResource',
+        list: list,
+        get: get,
+        save: save,
+        approve: approve,
+        complexity: complexity
+      };
+    }
+  ]);
+})(window.angular);
+`;
+}
+
+function configSource(domain, feature) {
+  const domainPascal = pascalCase(domain.key);
+  const featurePascal = pascalCase(feature.key);
+  const providerName = `${domainPascal}${featurePascal}Rules`;
+  const metaName = `${domainPascal}${featurePascal}ComplexityMeta`;
+  const flagsName = `${domainPascal}${featurePascal}RuntimeFlags`;
+  const serviceName = `${domainPascal}${featurePascal}LegacyService`;
+  const stateName = `app.generated_${domain.key}_${feature.key.replace(/-/g, '_')}_${feature.uiVariant.replace(/-/g, '_')}`;
+  const meta = {
+    domainKey: domain.key,
+    domainName: domain.name,
+    featureKey: feature.key,
+    featureName: feature.name,
+    ownerGroup: domain.owner,
+    uiVariant: feature.uiVariant,
+    serviceStyle: feature.serviceStyle,
+    routeDepth: feature.routeDepth,
+    usesModal: feature.usesModal,
+    usesResource: feature.usesResource,
+    complexityScore: feature.complexityScore,
+    stateName
+  };
+  const ruleLines = generatedFields.slice(0, 12).map((field, index) => {
+    return `          { id: '${field}-${index + 1}', field: '${field}', severity: '${index % 2 === 0 ? 'warning' : 'info'}', message: '${titleCase(field.replace(/([A-Z])/g, '-$1').toLowerCase())} legacy validation ${index + 1}' }`;
+  }).join(',\n');
+
+  return `(function define${domainPascal}${featurePascal}ComplexityConfig(angular) {
+  'use strict';
+
+  angular.module('legacyOps')
+    .constant('${metaName}', ${JSON.stringify(meta, null, 6)})
+    .value('${flagsName}', {
+      enableNestedRoutes: ${feature.routeDepth > 1},
+      enableResourcePreview: ${feature.usesResource},
+      enableModalApproval: ${feature.usesModal},
+      enableLegacyDecorators: true,
+      generatedAt: '2026-07-10T00:00:00.000Z'
+    })
+    .provider('${providerName}', function ${providerName}Provider() {
+      var rules = [
+${ruleLines}
+      ];
+      var thresholds = {
+        low: 25,
+        medium: 50,
+        high: 75,
+        critical: 90
+      };
+
+      this.registerRule = function registerRule(rule) {
+        rules.push(angular.copy(rule));
+      };
+
+      this.setThreshold = function setThreshold(name, value) {
+        thresholds[name] = Number(value);
+      };
+
+      this.$get = ['$filter', function ${providerName}Factory($filter) {
+        function all() {
+          return angular.copy(rules);
+        }
+
+        function threshold(name) {
+          return thresholds[name];
+        }
+
+        function validate(record) {
+          var failures = [];
+          angular.forEach(rules, function eachRule(rule) {
+            if (rule.severity === 'warning' && record && record.status === 'closed') {
+              failures.push({
+                id: rule.id,
+                field: rule.field,
+                label: $filter('uppercase')(rule.field),
+                message: rule.message,
+                severity: rule.severity
+              });
+            }
+          });
+          return failures;
+        }
+
+        function score(record) {
+          var base = ${feature.complexityScore};
+          var amount = Number(record && record.amount || 0);
+          if (amount > 100000) {
+            base += 15;
+          }
+          if (record && record.status === 'review') {
+            base += 10;
+          }
+          return Math.min(100, base);
+        }
+
+        return {
+          all: all,
+          threshold: threshold,
+          validate: validate,
+          score: score
+        };
+      }];
+    })
+    .config([
+      '${providerName}Provider',
+      '$provide',
+      '$stateProvider',
+      function configure${domainPascal}${featurePascal}(${providerName}Provider, $provide, $stateProvider) {
+        ${providerName}Provider.registerRule({
+          id: '${feature.key}-route-depth',
+          field: 'routeDepth',
+          severity: '${feature.routeDepth > 2 ? 'warning' : 'info'}',
+          message: 'Generated nested route depth ${feature.routeDepth}'
+        });
+
+        $provide.decorator('${serviceName}', [
+          '$delegate',
+          '${metaName}',
+          function decorate${serviceName}($delegate, meta) {
+            var originalExportSnapshot = $delegate.exportSnapshot;
+            $delegate.exportSnapshot = function decoratedExportSnapshot(records) {
+              var snapshot = originalExportSnapshot(records);
+              snapshot.decoratedBy = '${providerName}';
+              snapshot.decoratedAt = new Date().toISOString();
+              snapshot.complexityMeta = angular.copy(meta);
+              return snapshot;
+            };
+            $delegate.__complexityMeta = angular.copy(meta);
+            return $delegate;
+          }
+        ]);
+
+        $stateProvider.state('${stateName}', {
+          url: '/generated/${domain.key}/${feature.key}/${feature.uiVariant}',
+          templateUrl: '${feature.templateUrl}',
+          data: {
+            generated: true,
+            routeDepth: ${feature.routeDepth},
+            uiVariant: '${feature.uiVariant}',
+            serviceStyle: '${feature.serviceStyle}'
+          },
+          resolve: {
+            generatedFeature: ['LegacyRegistry', function resolveGeneratedFeature(LegacyRegistry) {
+              return LegacyRegistry.resolveFeature('${domain.key}', '${feature.key}');
+            }]
+          }
+        });
+      }
+    ])
+    .run([
+      '$rootScope',
+      '${providerName}',
+      '${flagsName}',
+      function run${domainPascal}${featurePascal}($rootScope, ${providerName}, ${flagsName}) {
+        $rootScope.$on('${domain.key}.${feature.key}.controller.activated', function rememberActivation(event, payload) {
+          $rootScope.$broadcast('${domain.key}.${feature.key}.complexity.observed', {
+            payload: payload,
+            ruleCount: ${providerName}.all().length,
+            flags: angular.copy(${flagsName})
+          });
+        });
+      }
+    ]);
+})(window.angular);
+`;
+}
+
 function templateSource(domain, feature) {
   const domainPascal = pascalCase(domain.key);
   const featurePascal = pascalCase(feature.key);
   const controllerName = `${domainPascal}${featurePascal}Controller`;
-  const directiveName = `${camelCase(domain.key)}${featurePascal}Panel`;
-
-  return `<section class="legacy-generated-screen" ng-controller="${controllerName} as vm">
-  <div class="legacy-toolbar">
+  const directiveElement = directiveElementName(domain, feature);
+  const labelFilter = `${camelCase(domain.key)}${featurePascal}LegacyLabel`;
+  const toolbar = `  <div class="legacy-toolbar">
     <input class="form-control" ng-model="vm.query.q" placeholder="Search ${feature.name}">
     <select class="form-control" ng-model="vm.query.status">
       <option value="all">All statuses</option>
@@ -849,42 +1376,219 @@ function templateSource(domain, feature) {
     <button class="btn btn-default" type="button" ng-click="vm.activate()">Refresh</button>
     <button class="btn btn-primary" type="button" ng-click="vm.bulkApprove()">Bulk Approve</button>
     <button class="btn btn-link" type="button" ng-click="vm.exportRows()">Export</button>
-  </div>
+  </div>`;
 
-  <div class="legacy-grid">
-    <table class="table table-condensed table-hover">
+  const gridTable = `      <div class="legacy-grid">
+        <table class="table table-condensed table-hover">
+          <thead>
+            <tr>
+              <th>Record</th>
+              <th>Owner</th>
+              <th>Status</th>
+              <th>Amount</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="row in vm.rows" ng-click="vm.selectRecord(row, $event)" ng-class="{ active: vm.isSelected(row) }">
+              <td>{{ row.title }}</td>
+              <td>{{ row.owner }}</td>
+              <td>{{ row.status | ${labelFilter}:'status' }}</td>
+              <td>{{ row.amount | currency }}</td>
+              <td>{{ row.updatedAt | date:'short' }}</td>
+              <td><button class="btn btn-xs btn-primary" type="button" ng-click="$event.stopPropagation(); vm.approve(row)">Approve</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>`;
+
+  const shellStart = `<section class="legacy-generated-screen variant-${feature.uiVariant}" ng-controller="${controllerName} as vm">
+${toolbar}
+  <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div class="legacy-card">
+    <strong>Variant:</strong> {{ vm.uiVariant }} /
+    <strong>Service:</strong> {{ vm.serviceStyle }} /
+    <strong>Complexity:</strong> {{ vm.complexityScore }}
+  </div>`;
+  const shellEnd = `
+</section>
+`;
+
+  const templates = {
+    'data-grid-drawer': `${shellStart}
+  <div class="variant-layout variant-two-column">
+${gridTable}
+    <aside class="legacy-detail-drawer">
+      <h3>Detail Drawer</h3>
+      <${directiveElement} record="vm.activeRecord" options="{ extraTemplate: '<strong>Drawer extension slot</strong>' }"></${directiveElement}>
+      <h4>Resource Preview</h4>
+      <pre>{{ vm.resourcePreview | json }}</pre>
+    </aside>
+  </div>${shellEnd}`,
+    'multi-step-wizard': `${shellStart}
+  <div class="legacy-wizard-panel">
+    <div class="legacy-wizard-steps">
+      <span class="legacy-wizard-step" ng-repeat="step in vm.complexity.wizardSteps" ng-class="{ active: $index === vm.activeWizardStep }" ng-click="vm.setWizardStep($index)">
+        {{ step.sequence }}. {{ step.label }}
+      </span>
+    </div>
+    <div class="row">
+      <div class="col-sm-7">
+        <h3>{{ vm.complexity.wizardSteps[vm.activeWizardStep].label }}</h3>
+        <p>{{ vm.complexity.wizardSteps[vm.activeWizardStep].description }}</p>
+        <div class="form-group" ng-repeat="field in vm.complexity.wizardSteps[vm.activeWizardStep].fields">
+          <label>{{ field.label }}</label>
+          <input class="form-control" ng-model="vm.activeRecord[field.key]" placeholder="{{ field.label }}">
+        </div>
+        <button class="btn btn-default" type="button" ng-click="vm.previousWizardStep()">Previous</button>
+        <button class="btn btn-primary" type="button" ng-click="vm.nextWizardStep()">Next</button>
+      </div>
+      <div class="col-sm-5">
+        <${directiveElement} record="vm.activeRecord"></${directiveElement}>
+      </div>
+    </div>
+  </div>${shellEnd}`,
+    'kanban-workflow': `${shellStart}
+  <div class="legacy-kanban-board">
+    <section class="legacy-kanban-lane" ng-repeat="lane in vm.complexity.workflowLanes">
+      <h3>{{ lane.label }} <small>{{ lane.records.length }}</small></h3>
+      <article class="legacy-kanban-card" ng-repeat="card in lane.records" ng-click="vm.selectRecord(card, $event)">
+        <strong>{{ card.title }}</strong>
+        <p>{{ card.owner }} / {{ card.amount | currency }}</p>
+        <button class="btn btn-xs btn-default" type="button" ng-click="$event.stopPropagation(); vm.moveCard(card, lane)">Move Here</button>
+      </article>
+    </section>
+  </div>
+  <${directiveElement} record="vm.activeRecord"></${directiveElement}>${shellEnd}`,
+    'tree-detail': `${shellStart}
+  <div class="legacy-tree-layout">
+    <aside class="legacy-tree-panel">
+      <h3>Legacy Navigation Tree</h3>
+      <ul class="legacy-tree-list">
+        <li ng-repeat="node in vm.complexity.treeNodes">
+          <div class="legacy-tree-node" ng-class="{ active: vm.activeTreeNode.id === node.id }" ng-click="vm.selectTreeNode(node)">
+            {{ node.label }} <span class="badge">{{ node.children.length }}</span>
+          </div>
+          <ul>
+            <li ng-repeat="child in node.children">
+              <div class="legacy-tree-node" ng-click="vm.selectTreeNode(child)">{{ child.label }}</div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </aside>
+    <main class="legacy-card">
+      <h3>{{ vm.activeTreeNode.label || 'Select a tree node' }}</h3>
+      <p>{{ vm.activeTreeNode.description }}</p>
+      <${directiveElement} record="vm.activeRecord"></${directiveElement}>
+    </main>
+  </div>${shellEnd}`,
+    'audit-timeline': `${shellStart}
+  <div class="legacy-timeline">
+    <article class="legacy-timeline-item" ng-repeat="event in vm.complexity.auditTrail">
+      <h4>{{ event.action }} <small>{{ event.when | date:'medium' }}</small></h4>
+      <p>{{ event.actor }} changed {{ event.field }} from {{ event.from }} to {{ event.to }}.</p>
+      <span class="legacy-status legacy-status-{{ event.status }}">{{ event.status }}</span>
+    </article>
+  </div>${shellEnd}`,
+    'report-builder': `${shellStart}
+  <div class="legacy-report-builder">
+    <aside class="legacy-report-panel">
+      <h3>Dimensions</h3>
+      <label class="checkbox" ng-repeat="dimension in vm.complexity.reportDefinitions[0].dimensions">
+        <input type="checkbox" ng-checked="vm.reportSelection.dimensions.indexOf(dimension) >= 0" ng-click="vm.toggleReportDimension(dimension)"> {{ dimension }}
+      </label>
+      <h3>Measures</h3>
+      <label class="checkbox" ng-repeat="measure in vm.complexity.reportDefinitions[0].measures">
+        <input type="checkbox" ng-checked="vm.reportSelection.measures.indexOf(measure) >= 0" ng-click="vm.toggleReportMeasure(measure)"> {{ measure }}
+      </label>
+    </aside>
+    <main class="legacy-card">
+      <h3>Report Preview</h3>
+      <div class="legacy-pill-list">
+        <span class="legacy-pill" ng-repeat="dimension in vm.reportSelection.dimensions">{{ dimension }}</span>
+        <span class="legacy-pill" ng-repeat="measure in vm.reportSelection.measures">{{ measure }}</span>
+      </div>
+${gridTable}
+    </main>
+    <aside class="legacy-report-panel">
+      <h3>Definitions</h3>
+      <pre>{{ vm.complexity.reportDefinitions | json }}</pre>
+    </aside>
+  </div>${shellEnd}`,
+    'permission-matrix': `${shellStart}
+  <div class="legacy-permission-matrix">
+    <table class="table table-bordered table-condensed">
       <thead>
         <tr>
-          <th>Record</th>
-          <th>Owner</th>
-          <th>Status</th>
-          <th>Amount</th>
-          <th>Updated</th>
-          <th>Actions</th>
+          <th>Role</th>
+          <th ng-repeat="action in vm.complexity.permissionMatrix[0].actions">{{ action.name }}</th>
         </tr>
       </thead>
       <tbody>
-        <tr ng-repeat="row in vm.rows" ng-click="vm.selectRecord(row, $event)" ng-class="{ active: vm.isSelected(row) }">
-          <td>{{ row.title }}</td>
-          <td>{{ row.owner }}</td>
-          <td>{{ row.status | ${camelCase(domain.key)}${featurePascal}LegacyLabel:'status' }}</td>
-          <td>{{ row.amount | currency }}</td>
-          <td>{{ row.updatedAt | date:'short' }}</td>
-          <td><button class="btn btn-xs btn-primary" type="button" ng-click="$event.stopPropagation(); vm.approve(row)">Approve</button></td>
+        <tr ng-repeat="role in vm.complexity.permissionMatrix">
+          <th>{{ role.role }}</th>
+          <td ng-repeat="action in role.actions">
+            <input type="checkbox" ng-model="action.allowed">
+            <span>{{ action.reason }}</span>
+          </td>
         </tr>
       </tbody>
     </table>
+  </div>${shellEnd}`,
+    'calendar-scheduler': `${shellStart}
+  <div class="legacy-calendar-grid">
+    <div class="legacy-calendar-day" ng-repeat="day in vm.complexity.calendarEvents">
+      <strong>{{ day.date | date:'MMM d' }}</strong>
+      <div ng-repeat="event in day.events">
+        <span class="legacy-status legacy-status-{{ event.status }}">{{ event.status }}</span>
+        <p>{{ event.title }}</p>
+      </div>
+    </div>
+  </div>${shellEnd}`,
+    'import-preview': `${shellStart}
+  <div class="legacy-import-steps">
+    <section class="legacy-import-step" ng-repeat="batch in vm.complexity.importBatches" ng-click="vm.previewImportBatch(batch)">
+      <h3>{{ batch.name }}</h3>
+      <p>{{ batch.rows }} rows / {{ batch.errors }} errors</p>
+      <span class="legacy-status legacy-status-{{ batch.status }}">{{ batch.status }}</span>
+    </section>
   </div>
+  <div class="legacy-import-preview">
+    <h3>{{ vm.activeImportBatch.name }}</h3>
+    <table class="table table-condensed">
+      <tbody>
+        <tr ng-repeat="row in vm.activeImportBatch.previewRows">
+          <td>{{ row.line }}</td>
+          <td>{{ row.recordId }}</td>
+          <td>{{ row.message }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>${shellEnd}`,
+    'modal-approval': `${shellStart}
+  <div class="legacy-modal-stage">
+    <p>This generated screen exercises nested UI Bootstrap modal approval flows.</p>
+    <button class="btn btn-primary legacy-open-modal" type="button" ng-click="vm.openApprovalModal(vm.activeRecord)">Open Approval Modal</button>
+  </div>
+${gridTable}
+  <${directiveElement} record="vm.activeRecord"></${directiveElement}>${shellEnd}`
+  };
 
-  <${directiveName} record="vm.activeRecord" options="{ extraTemplate: '<strong>Legacy extension slot</strong>' }"></${directiveName}>
-</section>
-`;
+  return templates[feature.uiVariant] || templates['data-grid-drawer'];
 }
 
 function buildRegistry() {
-  const registryDomains = domains.map((domain) => {
+  const registryDomains = domains.map((domain, domainIndex) => {
     const features = featureBlueprints.map((featureKey, index) => {
       const featureName = titleCase(featureKey);
+      const uiVariant = variantAt(domainIndex, index);
+      const serviceStyle = serviceStyleAt(domainIndex, index);
+      const routeDepth = routeDepthFor(domainIndex, index);
+      const usesModal = uiVariant === 'modal-approval' || index % 6 === 0;
+      const usesResource = serviceStyle === 'resource-adapter' || serviceStyle === 'hybrid-resource';
+      const complexityScore = complexityScoreFor(domainIndex, index, uiVariant, serviceStyle);
       return {
         key: featureKey,
         name: featureName,
@@ -893,7 +1597,13 @@ function buildRegistry() {
         controllerName: `${pascalCase(domain.key)}${pascalCase(featureKey)}Controller`,
         templateUrl: `src/app/generated/modules/${domain.key}/${featureKey}/${featureKey}.html`,
         legacyCode: legacyCode(domain, { key: featureKey }, index + 1),
-        routeWeight: index + 1
+        routeWeight: index + 1,
+        uiVariant,
+        serviceStyle,
+        routeDepth,
+        usesModal,
+        usesResource,
+        complexityScore
       };
     });
 
@@ -910,6 +1620,8 @@ function buildRegistry() {
     metrics: {
       domainCount: registryDomains.length,
       featureCount: registryDomains.reduce((sum, domain) => sum + domain.features.length, 0),
+      uiVariantCount: uiVariants.length,
+      serviceStyleCount: serviceStyles.length,
       generatedAt: new Date('2026-07-09T00:00:00.000Z').toISOString()
     }
   };
@@ -924,8 +1636,172 @@ function registrySource(registry) {
 `;
 }
 
+function buildComplexityModel(domain, feature, rows, domainIndex, featureIndex) {
+  const treeNodes = rows.slice(0, 5).map((row, index) => {
+    return {
+      id: `${row.id}-TREE`,
+      label: `${feature.name} Folder ${index + 1}`,
+      description: `Legacy tree node for ${row.title}.`,
+      recordId: row.id,
+      children: rows.slice(index + 1, index + 4).map((child, childIndex) => {
+        return {
+          id: `${child.id}-TREE-CHILD-${childIndex + 1}`,
+          label: child.title,
+          description: `Child node mapped from ${child.sourceSystem}.`,
+          recordId: child.id,
+          children: []
+        };
+      })
+    };
+  });
+
+  const calendarEvents = Array.from({ length: 14 }).map((_, index) => {
+    return {
+      date: `2026-07-${String(index + 1).padStart(2, '0')}T09:00:00.000Z`,
+      events: rows.slice(index % 6, (index % 6) + 3).map((row, eventIndex) => {
+        return {
+          id: `${row.id}-EVT-${eventIndex + 1}`,
+          title: row.title,
+          owner: row.owner,
+          status: row.status,
+          durationMinutes: 30 + eventIndex * 15
+        };
+      })
+    };
+  });
+
+  const reportDefinitions = [
+    {
+      id: `${domain.key}-${feature.key}-executive`,
+      name: `${feature.name} Executive Summary`,
+      dimensions: reportDimensions,
+      measures: reportMeasures,
+      defaultSort: 'Amount',
+      refreshMode: feature.serviceStyle
+    },
+    {
+      id: `${domain.key}-${feature.key}-operations`,
+      name: `${feature.name} Operations Drilldown`,
+      dimensions: reportDimensions.slice().reverse(),
+      measures: reportMeasures.slice().reverse(),
+      defaultSort: 'Risk Score',
+      refreshMode: 'manual'
+    }
+  ];
+
+  const importBatches = Array.from({ length: 4 }).map((_, index) => {
+    return {
+      id: `${domain.key}-${feature.key}-batch-${index + 1}`,
+      name: `${feature.name} Import Batch ${index + 1}`,
+      rows: 500 + domainIndex * 25 + featureIndex * 10 + index * 37,
+      errors: (domainIndex + featureIndex + index) % 9,
+      status: statuses[(domainIndex + featureIndex + index) % statuses.length],
+      previewRows: rows.slice(index, index + 5).map((row, rowIndex) => {
+        return {
+          line: rowIndex + 1,
+          recordId: row.id,
+          message: `Mapped ${row.title} from ${row.sourceSystem}.`
+        };
+      })
+    };
+  });
+
+  const auditTrail = rows.slice(0, 18).map((row, index) => {
+    return {
+      id: `${row.id}-AUD-${index + 1}`,
+      when: `2026-07-${String((index % 27) + 1).padStart(2, '0')}T${String((index % 9) + 8).padStart(2, '0')}:15:00.000Z`,
+      actor: owners[(domainIndex + featureIndex + index) % owners.length],
+      action: ['Created', 'Updated', 'Approved', 'Escalated', 'Reopened'][index % 5],
+      field: generatedFields[index % generatedFields.length],
+      from: statuses[index % statuses.length],
+      to: statuses[(index + 2) % statuses.length],
+      status: row.status
+    };
+  });
+
+  const workflowLanes = ['open', 'review', 'approved', 'closed'].map((status, index) => {
+    return {
+      id: `${domain.key}-${feature.key}-${status}`,
+      label: titleCase(status),
+      status,
+      wipLimit: 4 + index,
+      records: rows.filter((row) => row.status === status).slice(0, 8)
+    };
+  });
+
+  const permissionMatrix = roleNames.map((role, roleIndex) => {
+    return {
+      role,
+      actions: actionNames.map((action, actionIndex) => {
+        return {
+          name: action,
+          allowed: roleIndex === 0 || ((roleIndex + actionIndex + domainIndex + featureIndex) % 3 !== 0),
+          reason: `${role} ${action} generated rule`
+        };
+      })
+    };
+  });
+
+  const wizardSteps = generatedSteps.slice(0, 6).map((step, index) => {
+    return {
+      key: step,
+      label: titleCase(step.replace(/([A-Z])/g, '-$1').toLowerCase()),
+      sequence: index + 1,
+      description: `${feature.name} wizard step ${index + 1} for ${domain.name}.`,
+      fields: generatedFields.slice(index * 3, index * 3 + 4).map((field) => {
+        return {
+          key: field,
+          label: titleCase(field.replace(/([A-Z])/g, '-$1').toLowerCase()),
+          required: (index + field.length) % 2 === 0
+        };
+      })
+    };
+  });
+
+  const gridColumns = generatedFields.slice(0, 12).map((field, index) => {
+    return {
+      key: field,
+      label: titleCase(field.replace(/([A-Z])/g, '-$1').toLowerCase()),
+      width: 120 + index * 10,
+      pinned: index < 2,
+      sortable: index % 2 === 0
+    };
+  });
+
+  const integrationChecks = [
+    { name: 'Latency simulation', query: '?latency=500', enabled: true },
+    { name: 'Failure simulation', query: '?fail=1', enabled: true },
+    { name: 'Resource adapter', query: 'ngResource', enabled: feature.usesResource },
+    { name: 'Nested modal', query: 'uibModal', enabled: feature.usesModal }
+  ];
+
+  return {
+    metadata: {
+      domainKey: domain.key,
+      featureKey: feature.key,
+      uiVariant: feature.uiVariant,
+      serviceStyle: feature.serviceStyle,
+      routeDepth: feature.routeDepth,
+      usesModal: feature.usesModal,
+      usesResource: feature.usesResource,
+      complexityScore: feature.complexityScore
+    },
+    treeNodes,
+    calendarEvents,
+    reportDefinitions,
+    importBatches,
+    auditTrail,
+    workflowLanes,
+    permissionMatrix,
+    wizardSteps,
+    gridColumns,
+    integrationChecks
+  };
+}
+
 function buildFixtures(registry) {
   const records = {};
+  const complexityModels = {};
   const recentActivity = [];
 
   registry.domains.forEach((domain, domainIndex) => {
@@ -969,18 +1845,21 @@ function buildFixtures(registry) {
           });
         }
       }
+
+      complexityModels[key] = buildComplexityModel(domain, feature, records[key], domainIndex, featureIndex);
     });
   });
 
   return {
     registry,
     records,
+    complexityModels,
     dashboard: {
       metrics: [
         { label: 'Domains', value: registry.metrics.domainCount, hint: 'enterprise areas' },
         { label: 'Features', value: registry.metrics.featureCount, hint: 'legacy workspaces' },
         { label: 'Mock Records', value: Object.keys(records).reduce((sum, key) => sum + records[key].length, 0), hint: 'fixture rows' },
-        { label: 'AngularJS Files', value: registry.metrics.featureCount * 4, hint: 'generated JS artifacts' }
+        { label: 'UI Variants', value: uiVariants.length, hint: 'screen patterns' }
       ],
       recentActivity
     }
@@ -998,6 +1877,8 @@ function generate() {
   registry.domains.forEach((domain) => {
     domain.features.forEach((feature) => {
       const featureDir = path.join(generatedDir, 'modules', domain.key, feature.key);
+      writeFile(path.join(featureDir, `${feature.key}.config.js`), configSource(domain, feature));
+      writeFile(path.join(featureDir, `${feature.key}.resource.js`), resourceAdapterSource(domain, feature));
       writeFile(path.join(featureDir, `${feature.key}.service.js`), serviceSource(domain, feature));
       writeFile(path.join(featureDir, `${feature.key}.controller.js`), controllerSource(domain, feature));
       writeFile(path.join(featureDir, `${feature.key}.directive.js`), directiveSource(domain, feature));

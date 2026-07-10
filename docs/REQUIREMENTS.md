@@ -48,6 +48,7 @@ Development and validation:
 - `npm test` runs AngularJS unit tests in headless Chrome.
 - `npm run e2e` validates login, dashboard, navigation, and workbench load.
 - `npm run loc` reports at least 75,000 JavaScript source lines under `src/app`.
+- `npm run complexity-report` confirms all V2 UI variants and complexity models are present.
 
 ## Database
 

@@ -4,12 +4,17 @@
   angular.module('legacyOps').controller('InventoryRenewalPipelineController', [
     '$scope',
     '$rootScope',
+    '$q',
     '$filter',
     '$timeout',
+    '$uibModal',
     'InventoryRenewalPipelineLegacyService',
+    'InventoryRenewalPipelineRules',
+    'InventoryRenewalPipelineComplexityMeta',
+    'InventoryRenewalPipelineRuntimeFlags',
     'PermissionService',
     'EventBus',
-    function InventoryRenewalPipelineController($scope, $rootScope, $filter, $timeout, InventoryRenewalPipelineLegacyService, PermissionService, EventBus) {
+    function InventoryRenewalPipelineController($scope, $rootScope, $q, $filter, $timeout, $uibModal, InventoryRenewalPipelineLegacyService, InventoryRenewalPipelineRules, InventoryRenewalPipelineComplexityMeta, InventoryRenewalPipelineRuntimeFlags, PermissionService, EventBus) {
       var vm = this;
       var pendingSearch = null;
       var unbinders = [];
@@ -19,9 +24,38 @@
       vm.featureKey = "renewal-pipeline";
       vm.featureName = "Renewal Pipeline";
       vm.ownerGroup = "Supply Chain";
+      vm.uiVariant = "audit-timeline";
+      vm.serviceStyle = "http-cached";
+      vm.complexityScore = 109;
+      vm.routeDepth = 3;
+      vm.legacyRules = InventoryRenewalPipelineRules.all();
+      vm.complexityMeta = InventoryRenewalPipelineComplexityMeta;
+      vm.runtimeFlags = InventoryRenewalPipelineRuntimeFlags;
       vm.rows = [];
       vm.selectedRows = [];
       vm.activeRecord = null;
+      vm.activeTreeNode = null;
+      vm.activeWizardStep = 0;
+      vm.reportSelection = {
+        dimensions: [],
+        measures: []
+      };
+      vm.complexity = {
+          treeNodes: [],
+          calendarEvents: [],
+          reportDefinitions: [],
+          importBatches: [],
+          auditTrail: [],
+          workflowLanes: [],
+          permissionMatrix: [],
+          wizardSteps: [],
+          gridColumns: [],
+          integrationChecks: []
+        };
+      vm.resourcePreview = {
+        resourceEnabled: false,
+        items: []
+      };
       vm.error = null;
       vm.busy = false;
       vm.lastRefreshedAt = null;
@@ -54,15 +88,37 @@
 
       vm.activate = function activate() {
         vm.busy = true;
-        return InventoryRenewalPipelineLegacyService.list(vm.query).then(function assignRows(response) {
+        return $q.all([
+          InventoryRenewalPipelineLegacyService.list(vm.query),
+          InventoryRenewalPipelineLegacyService.complexityModel(vm.query),
+          InventoryRenewalPipelineLegacyService.resourcePreview(vm.query)
+        ]).then(function assignRows(results) {
+          var response = results[0];
+          vm.complexity = results[1] || {
+          treeNodes: [],
+          calendarEvents: [],
+          reportDefinitions: [],
+          importBatches: [],
+          auditTrail: [],
+          workflowLanes: [],
+          permissionMatrix: [],
+          wizardSteps: [],
+          gridColumns: [],
+          integrationChecks: []
+        };
+          vm.resourcePreview = results[2] || { resourceEnabled: false, items: [] };
           vm.rows = response.items;
           vm.total = response.total;
-          vm.activeRecord = vm.rows.length ? vm.rows[0] : null;
+          vm.activeRecord = vm.activeRecord || (vm.rows.length ? vm.rows[0] : null);
+          vm.activeTreeNode = vm.activeTreeNode || (vm.complexity.treeNodes.length ? vm.complexity.treeNodes[0] : null);
+          initializeReportSelection();
           rebuildStatusBuckets(vm.rows);
           vm.lastRefreshedAt = new Date().toISOString();
           EventBus.publish('inventory.renewal-pipeline.controller.activated', {
             count: vm.rows.length,
-            total: vm.total
+            total: vm.total,
+            uiVariant: vm.uiVariant,
+            serviceStyle: vm.serviceStyle
           });
         }, function handleLoadError(error) {
           vm.error = error.message || 'Unable to load Renewal Pipeline.';
@@ -142,6 +198,78 @@
         return snapshot;
       };
 
+      vm.setWizardStep = function setWizardStep(index) {
+        vm.activeWizardStep = Math.max(0, Math.min(index, vm.complexity.wizardSteps.length - 1));
+      };
+
+      vm.nextWizardStep = function nextWizardStep() {
+        vm.setWizardStep(vm.activeWizardStep + 1);
+      };
+
+      vm.previousWizardStep = function previousWizardStep() {
+        vm.setWizardStep(vm.activeWizardStep - 1);
+      };
+
+      vm.selectTreeNode = function selectTreeNode(node) {
+        vm.activeTreeNode = node;
+        EventBus.publish('inventory.renewal-pipeline.tree.selected', node);
+      };
+
+      vm.moveCard = function moveCard(record, lane) {
+        record.status = lane.status;
+        return InventoryRenewalPipelineLegacyService.transition(record, lane.status).then(function afterMove(updated) {
+          vm.activeRecord = updated;
+          return vm.activate();
+        });
+      };
+
+      vm.toggleReportDimension = function toggleReportDimension(dimension) {
+        toggleValue(vm.reportSelection.dimensions, dimension);
+      };
+
+      vm.toggleReportMeasure = function toggleReportMeasure(measure) {
+        toggleValue(vm.reportSelection.measures, measure);
+      };
+
+      vm.previewImportBatch = function previewImportBatch(batch) {
+        vm.activeImportBatch = batch;
+        EventBus.publish('inventory.renewal-pipeline.import.previewed', batch);
+      };
+
+      vm.openApprovalModal = function openApprovalModal(record) {
+        vm.activeRecord = record || vm.activeRecord;
+        return $uibModal.open({
+          animation: true,
+          size: 'lg',
+          template:
+            '<div class="modal-header">' +
+            '  <h3 class="modal-title">Nested Approval - Renewal Pipeline</h3>' +
+            '</div>' +
+            '<div class="modal-body">' +
+            '  <p>Approving {{ modal.record.title }} through a generated nested modal flow.</p>' +
+            '  <div class="legacy-modal-backdrop-note">Service style: http-cached; variant: audit-timeline</div>' +
+            '  <pre>{{ modal.record | json }}</pre>' +
+            '</div>' +
+            '<div class="modal-footer">' +
+            '  <button class="btn btn-default" type="button" ng-click="modal.cancel()">Cancel</button>' +
+            '  <button class="btn btn-primary legacy-confirm-approval" type="button" ng-click="modal.approve()">Approve</button>' +
+            '</div>',
+          controller: ['$uibModalInstance', function GeneratedApprovalModalController($uibModalInstance) {
+            var modal = this;
+            modal.record = angular.copy(vm.activeRecord);
+            modal.cancel = function cancel() {
+              $uibModalInstance.dismiss('cancel');
+            };
+            modal.approve = function approve() {
+              $uibModalInstance.close(modal.record);
+            };
+          }],
+          controllerAs: 'modal'
+        }).result.then(function approveFromModal(record) {
+          return vm.approve(record);
+        });
+      };
+
       function toggleSelected(record) {
         var existing = vm.selectedRows.filter(function selected(row) {
           return row.id === record.id;
@@ -153,6 +281,26 @@
           });
         } else {
           vm.selectedRows.push(record);
+        }
+      }
+
+      function toggleValue(list, value) {
+        var index = list.indexOf(value);
+        if (index >= 0) {
+          list.splice(index, 1);
+        } else {
+          list.push(value);
+        }
+      }
+
+      function initializeReportSelection() {
+        if (!vm.reportSelection.dimensions.length && vm.complexity.reportDefinitions.length) {
+          vm.reportSelection.dimensions = vm.complexity.reportDefinitions[0].dimensions.slice(0, 2);
+          vm.reportSelection.measures = vm.complexity.reportDefinitions[0].measures.slice(0, 2);
+        }
+
+        if (!vm.activeImportBatch && vm.complexity.importBatches.length) {
+          vm.activeImportBatch = vm.complexity.importBatches[0];
         }
       }
 

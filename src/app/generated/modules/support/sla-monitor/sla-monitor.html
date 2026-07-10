@@ -1,4 +1,4 @@
-<section class="legacy-generated-screen" ng-controller="SupportSlaMonitorController as vm">
+<section class="legacy-generated-screen variant-kanban-workflow" ng-controller="SupportSlaMonitorController as vm">
   <div class="legacy-toolbar">
     <input class="form-control" ng-model="vm.query.q" placeholder="Search Sla Monitor">
     <select class="form-control" ng-model="vm.query.status">
@@ -12,31 +12,21 @@
     <button class="btn btn-primary" type="button" ng-click="vm.bulkApprove()">Bulk Approve</button>
     <button class="btn btn-link" type="button" ng-click="vm.exportRows()">Export</button>
   </div>
-
-  <div class="legacy-grid">
-    <table class="table table-condensed table-hover">
-      <thead>
-        <tr>
-          <th>Record</th>
-          <th>Owner</th>
-          <th>Status</th>
-          <th>Amount</th>
-          <th>Updated</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr ng-repeat="row in vm.rows" ng-click="vm.selectRecord(row, $event)" ng-class="{ active: vm.isSelected(row) }">
-          <td>{{ row.title }}</td>
-          <td>{{ row.owner }}</td>
-          <td>{{ row.status | supportSlaMonitorLegacyLabel:'status' }}</td>
-          <td>{{ row.amount | currency }}</td>
-          <td>{{ row.updatedAt | date:'short' }}</td>
-          <td><button class="btn btn-xs btn-primary" type="button" ng-click="$event.stopPropagation(); vm.approve(row)">Approve</button></td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div class="legacy-card">
+    <strong>Variant:</strong> {{ vm.uiVariant }} /
+    <strong>Service:</strong> {{ vm.serviceStyle }} /
+    <strong>Complexity:</strong> {{ vm.complexityScore }}
   </div>
-
-  <supportSlaMonitorPanel record="vm.activeRecord" options="{ extraTemplate: '<strong>Legacy extension slot</strong>' }"></supportSlaMonitorPanel>
+  <div class="legacy-kanban-board">
+    <section class="legacy-kanban-lane" ng-repeat="lane in vm.complexity.workflowLanes">
+      <h3>{{ lane.label }} <small>{{ lane.records.length }}</small></h3>
+      <article class="legacy-kanban-card" ng-repeat="card in lane.records" ng-click="vm.selectRecord(card, $event)">
+        <strong>{{ card.title }}</strong>
+        <p>{{ card.owner }} / {{ card.amount | currency }}</p>
+        <button class="btn btn-xs btn-default" type="button" ng-click="$event.stopPropagation(); vm.moveCard(card, lane)">Move Here</button>
+      </article>
+    </section>
+  </div>
+  <support-sla-monitor-panel record="vm.activeRecord"></support-sla-monitor-panel>
 </section>

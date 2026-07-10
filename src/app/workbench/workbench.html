@@ -1,48 +1,17 @@
-<section>
+<section class="workbench-host variant-host-{{ vm.uiVariant }}">
   <h1 class="workbench-title">{{ vm.context.domainName }} / {{ vm.context.name }}</h1>
-  <p class="text-muted">{{ vm.context.description }}</p>
+  <p class="text-muted">
+    {{ vm.context.description }}
+    <span class="legacy-status legacy-status-open">{{ vm.context.uiVariant }}</span>
+    <span class="legacy-status legacy-status-review">{{ vm.context.serviceStyle }}</span>
+    <span class="legacy-status legacy-status-approved">score {{ vm.context.complexityScore }}</span>
+  </p>
 
   <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div class="generated-workbench-slot" ng-include="vm.templateUrl"></div>
 
-  <div class="legacy-toolbar">
-    <input class="form-control" style="max-width: 320px" placeholder="Search records" ng-model="vm.query.q">
-    <select class="form-control" style="max-width: 180px" ng-model="vm.query.status">
-      <option value="all">All statuses</option>
-      <option value="open">Open</option>
-      <option value="review">Review</option>
-      <option value="approved">Approved</option>
-      <option value="closed">Closed</option>
-    </select>
-    <button class="btn btn-default" type="button" ng-click="vm.load()">Refresh</button>
-  </div>
-
-  <div class="legacy-grid">
-    <table class="table table-hover table-condensed">
-      <thead>
-        <tr>
-          <th>Record</th>
-          <th>Owner</th>
-          <th>Status</th>
-          <th>Amount</th>
-          <th>Updated</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr ng-repeat="row in vm.rows" ng-click="vm.select(row)" ng-class="{ active: vm.selected.id === row.id }">
-          <td>{{ row.title }}</td>
-          <td>{{ row.owner }}</td>
-          <td><span class="legacy-status legacy-status-{{ row.status }}">{{ row.status }}</span></td>
-          <td>{{ row.amount | currency }}</td>
-          <td>{{ row.updatedAt | date:'short' }}</td>
-          <td><button class="btn btn-xs btn-primary" type="button" ng-click="$event.stopPropagation(); vm.approve(row)">Approve</button></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="legacy-card" ng-if="vm.selected">
-    <h3>Selected Record</h3>
-    <pre>{{ vm.selected | json }}</pre>
+  <div class="legacy-card" ng-if="!vm.templateUrl">
+    <h3>Missing Generated Template</h3>
+    <p>This feature is missing its generated AngularJS template metadata.</p>
   </div>
 </section>

@@ -16,7 +16,13 @@
           "controllerName": "CrmAccountProfileController",
           "templateUrl": "src/app/generated/modules/crm/account-profile/account-profile.html",
           "legacyCode": "CRM_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "http-cached",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 57
         },
         {
           "key": "case-management",
@@ -26,7 +32,13 @@
           "controllerName": "CrmCaseManagementController",
           "templateUrl": "src/app/generated/modules/crm/case-management/case-management.html",
           "legacyCode": "CRM_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 69
         },
         {
           "key": "contact-center",
@@ -36,7 +48,13 @@
           "controllerName": "CrmContactCenterController",
           "templateUrl": "src/app/generated/modules/crm/contact-center/contact-center.html",
           "legacyCode": "CRM_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 81
         },
         {
           "key": "campaign-review",
@@ -46,7 +64,13 @@
           "controllerName": "CrmCampaignReviewController",
           "templateUrl": "src/app/generated/modules/crm/campaign-review/campaign-review.html",
           "legacyCode": "CRM_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "batch-http",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 93
         },
         {
           "key": "lead-routing",
@@ -56,7 +80,13 @@
           "controllerName": "CrmLeadRoutingController",
           "templateUrl": "src/app/generated/modules/crm/lead-routing/lead-routing.html",
           "legacyCode": "CRM_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 105
         },
         {
           "key": "territory-planning",
@@ -66,7 +96,13 @@
           "controllerName": "CrmTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/crm/territory-planning/territory-planning.html",
           "legacyCode": "CRM_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "report-builder",
+          "serviceStyle": "http-cached",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 97
         },
         {
           "key": "contract-workbench",
@@ -76,7 +112,13 @@
           "controllerName": "CrmContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/crm/contract-workbench/contract-workbench.html",
           "legacyCode": "CRM_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 109
         },
         {
           "key": "risk-scorecard",
@@ -86,7 +128,13 @@
           "controllerName": "CrmRiskScorecardController",
           "templateUrl": "src/app/generated/modules/crm/risk-scorecard/risk-scorecard.html",
           "legacyCode": "CRM_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 121
         },
         {
           "key": "renewal-pipeline",
@@ -96,7 +144,13 @@
           "controllerName": "CrmRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/crm/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "CRM_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "import-preview",
+          "serviceStyle": "batch-http",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 133
         },
         {
           "key": "service-calendar",
@@ -106,7 +160,13 @@
           "controllerName": "CrmServiceCalendarController",
           "templateUrl": "src/app/generated/modules/crm/service-calendar/service-calendar.html",
           "legacyCode": "CRM_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 145
         },
         {
           "key": "data-quality",
@@ -116,7 +176,13 @@
           "controllerName": "CrmDataQualityController",
           "templateUrl": "src/app/generated/modules/crm/data-quality/data-quality.html",
           "legacyCode": "CRM_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 87
         },
         {
           "key": "interaction-audit",
@@ -126,7 +192,13 @@
           "controllerName": "CrmInteractionAuditController",
           "templateUrl": "src/app/generated/modules/crm/interaction-audit/interaction-audit.html",
           "legacyCode": "CRM_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 99
         },
         {
           "key": "quote-desk",
@@ -136,7 +208,13 @@
           "controllerName": "CrmQuoteDeskController",
           "templateUrl": "src/app/generated/modules/crm/quote-desk/quote-desk.html",
           "legacyCode": "CRM_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 111
         },
         {
           "key": "approval-board",
@@ -146,7 +224,13 @@
           "controllerName": "CrmApprovalBoardController",
           "templateUrl": "src/app/generated/modules/crm/approval-board/approval-board.html",
           "legacyCode": "CRM_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 123
         },
         {
           "key": "attachment-vault",
@@ -156,7 +240,13 @@
           "controllerName": "CrmAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/crm/attachment-vault/attachment-vault.html",
           "legacyCode": "CRM_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 135
         },
         {
           "key": "notification-rules",
@@ -166,7 +256,13 @@
           "controllerName": "CrmNotificationRulesController",
           "templateUrl": "src/app/generated/modules/crm/notification-rules/notification-rules.html",
           "legacyCode": "CRM_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "report-builder",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 127
         },
         {
           "key": "sla-monitor",
@@ -176,7 +272,13 @@
           "controllerName": "CrmSlaMonitorController",
           "templateUrl": "src/app/generated/modules/crm/sla-monitor/sla-monitor.html",
           "legacyCode": "CRM_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 139
         },
         {
           "key": "exception-queue",
@@ -186,7 +288,13 @@
           "controllerName": "CrmExceptionQueueController",
           "templateUrl": "src/app/generated/modules/crm/exception-queue/exception-queue.html",
           "legacyCode": "CRM_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 151
         }
       ]
     },
@@ -203,7 +311,13 @@
           "controllerName": "OrdersAccountProfileController",
           "templateUrl": "src/app/generated/modules/orders/account-profile/account-profile.html",
           "legacyCode": "ORDERS_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "import-preview",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 105
         },
         {
           "key": "case-management",
@@ -213,7 +327,13 @@
           "controllerName": "OrdersCaseManagementController",
           "templateUrl": "src/app/generated/modules/orders/case-management/case-management.html",
           "legacyCode": "ORDERS_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 117
         },
         {
           "key": "contact-center",
@@ -223,7 +343,13 @@
           "controllerName": "OrdersContactCenterController",
           "templateUrl": "src/app/generated/modules/orders/contact-center/contact-center.html",
           "legacyCode": "ORDERS_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "batch-http",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 79
         },
         {
           "key": "campaign-review",
@@ -233,7 +359,13 @@
           "controllerName": "OrdersCampaignReviewController",
           "templateUrl": "src/app/generated/modules/orders/campaign-review/campaign-review.html",
           "legacyCode": "ORDERS_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 91
         },
         {
           "key": "lead-routing",
@@ -243,7 +375,13 @@
           "controllerName": "OrdersLeadRoutingController",
           "templateUrl": "src/app/generated/modules/orders/lead-routing/lead-routing.html",
           "legacyCode": "ORDERS_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "http-cached",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 83
         },
         {
           "key": "territory-planning",
@@ -253,7 +391,13 @@
           "controllerName": "OrdersTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/orders/territory-planning/territory-planning.html",
           "legacyCode": "ORDERS_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 95
         },
         {
           "key": "contract-workbench",
@@ -263,7 +407,13 @@
           "controllerName": "OrdersContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/orders/contract-workbench/contract-workbench.html",
           "legacyCode": "ORDERS_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 107
         },
         {
           "key": "risk-scorecard",
@@ -273,7 +423,13 @@
           "controllerName": "OrdersRiskScorecardController",
           "templateUrl": "src/app/generated/modules/orders/risk-scorecard/risk-scorecard.html",
           "legacyCode": "ORDERS_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "report-builder",
+          "serviceStyle": "batch-http",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 119
         },
         {
           "key": "renewal-pipeline",
@@ -283,7 +439,13 @@
           "controllerName": "OrdersRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/orders/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "ORDERS_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 131
         },
         {
           "key": "service-calendar",
@@ -293,7 +455,13 @@
           "controllerName": "OrdersServiceCalendarController",
           "templateUrl": "src/app/generated/modules/orders/service-calendar/service-calendar.html",
           "legacyCode": "ORDERS_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 123
         },
         {
           "key": "data-quality",
@@ -303,7 +471,13 @@
           "controllerName": "OrdersDataQualityController",
           "templateUrl": "src/app/generated/modules/orders/data-quality/data-quality.html",
           "legacyCode": "ORDERS_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "import-preview",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 135
         },
         {
           "key": "interaction-audit",
@@ -313,7 +487,13 @@
           "controllerName": "OrdersInteractionAuditController",
           "templateUrl": "src/app/generated/modules/orders/interaction-audit/interaction-audit.html",
           "legacyCode": "ORDERS_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 147
         },
         {
           "key": "quote-desk",
@@ -323,7 +503,13 @@
           "controllerName": "OrdersQuoteDeskController",
           "templateUrl": "src/app/generated/modules/orders/quote-desk/quote-desk.html",
           "legacyCode": "ORDERS_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 109
         },
         {
           "key": "approval-board",
@@ -333,7 +519,13 @@
           "controllerName": "OrdersApprovalBoardController",
           "templateUrl": "src/app/generated/modules/orders/approval-board/approval-board.html",
           "legacyCode": "ORDERS_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 121
         },
         {
           "key": "attachment-vault",
@@ -343,7 +535,13 @@
           "controllerName": "OrdersAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/orders/attachment-vault/attachment-vault.html",
           "legacyCode": "ORDERS_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 113
         },
         {
           "key": "notification-rules",
@@ -353,7 +551,13 @@
           "controllerName": "OrdersNotificationRulesController",
           "templateUrl": "src/app/generated/modules/orders/notification-rules/notification-rules.html",
           "legacyCode": "ORDERS_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 125
         },
         {
           "key": "sla-monitor",
@@ -363,7 +567,13 @@
           "controllerName": "OrdersSlaMonitorController",
           "templateUrl": "src/app/generated/modules/orders/sla-monitor/sla-monitor.html",
           "legacyCode": "ORDERS_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 137
         },
         {
           "key": "exception-queue",
@@ -373,7 +583,13 @@
           "controllerName": "OrdersExceptionQueueController",
           "templateUrl": "src/app/generated/modules/orders/exception-queue/exception-queue.html",
           "legacyCode": "ORDERS_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "report-builder",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 149
         }
       ]
     },
@@ -390,7 +606,13 @@
           "controllerName": "InventoryAccountProfileController",
           "templateUrl": "src/app/generated/modules/inventory/account-profile/account-profile.html",
           "legacyCode": "INVENTORY_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 103
         },
         {
           "key": "case-management",
@@ -400,7 +622,13 @@
           "controllerName": "InventoryCaseManagementController",
           "templateUrl": "src/app/generated/modules/inventory/case-management/case-management.html",
           "legacyCode": "INVENTORY_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "batch-http",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 115
         },
         {
           "key": "contact-center",
@@ -410,7 +638,13 @@
           "controllerName": "InventoryContactCenterController",
           "templateUrl": "src/app/generated/modules/inventory/contact-center/contact-center.html",
           "legacyCode": "INVENTORY_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "import-preview",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 127
         },
         {
           "key": "campaign-review",
@@ -420,7 +654,13 @@
           "controllerName": "InventoryCampaignReviewController",
           "templateUrl": "src/app/generated/modules/inventory/campaign-review/campaign-review.html",
           "legacyCode": "INVENTORY_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "http-cached",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 119
         },
         {
           "key": "lead-routing",
@@ -430,7 +670,13 @@
           "controllerName": "InventoryLeadRoutingController",
           "templateUrl": "src/app/generated/modules/inventory/lead-routing/lead-routing.html",
           "legacyCode": "INVENTORY_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 81
         },
         {
           "key": "territory-planning",
@@ -440,7 +686,13 @@
           "controllerName": "InventoryTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/inventory/territory-planning/territory-planning.html",
           "legacyCode": "INVENTORY_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 93
         },
         {
           "key": "contract-workbench",
@@ -450,7 +702,13 @@
           "controllerName": "InventoryContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/inventory/contract-workbench/contract-workbench.html",
           "legacyCode": "INVENTORY_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "batch-http",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 105
         },
         {
           "key": "risk-scorecard",
@@ -460,7 +718,13 @@
           "controllerName": "InventoryRiskScorecardController",
           "templateUrl": "src/app/generated/modules/inventory/risk-scorecard/risk-scorecard.html",
           "legacyCode": "INVENTORY_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 117
         },
         {
           "key": "renewal-pipeline",
@@ -470,7 +734,13 @@
           "controllerName": "InventoryRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/inventory/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "INVENTORY_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 109
         },
         {
           "key": "service-calendar",
@@ -480,7 +750,13 @@
           "controllerName": "InventoryServiceCalendarController",
           "templateUrl": "src/app/generated/modules/inventory/service-calendar/service-calendar.html",
           "legacyCode": "INVENTORY_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "report-builder",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 121
         },
         {
           "key": "data-quality",
@@ -490,7 +766,13 @@
           "controllerName": "InventoryDataQualityController",
           "templateUrl": "src/app/generated/modules/inventory/data-quality/data-quality.html",
           "legacyCode": "INVENTORY_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 133
         },
         {
           "key": "interaction-audit",
@@ -500,7 +782,13 @@
           "controllerName": "InventoryInteractionAuditController",
           "templateUrl": "src/app/generated/modules/inventory/interaction-audit/interaction-audit.html",
           "legacyCode": "INVENTORY_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 145
         },
         {
           "key": "quote-desk",
@@ -510,7 +798,13 @@
           "controllerName": "InventoryQuoteDeskController",
           "templateUrl": "src/app/generated/modules/inventory/quote-desk/quote-desk.html",
           "legacyCode": "INVENTORY_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "import-preview",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 157
         },
         {
           "key": "approval-board",
@@ -520,7 +814,13 @@
           "controllerName": "InventoryApprovalBoardController",
           "templateUrl": "src/app/generated/modules/inventory/approval-board/approval-board.html",
           "legacyCode": "INVENTORY_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 149
         },
         {
           "key": "attachment-vault",
@@ -530,7 +830,13 @@
           "controllerName": "InventoryAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/inventory/attachment-vault/attachment-vault.html",
           "legacyCode": "INVENTORY_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 111
         },
         {
           "key": "notification-rules",
@@ -540,7 +846,13 @@
           "controllerName": "InventoryNotificationRulesController",
           "templateUrl": "src/app/generated/modules/inventory/notification-rules/notification-rules.html",
           "legacyCode": "INVENTORY_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 123
         },
         {
           "key": "sla-monitor",
@@ -550,7 +862,13 @@
           "controllerName": "InventorySlaMonitorController",
           "templateUrl": "src/app/generated/modules/inventory/sla-monitor/sla-monitor.html",
           "legacyCode": "INVENTORY_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 135
         },
         {
           "key": "exception-queue",
@@ -560,7 +878,13 @@
           "controllerName": "InventoryExceptionQueueController",
           "templateUrl": "src/app/generated/modules/inventory/exception-queue/exception-queue.html",
           "legacyCode": "INVENTORY_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 147
         }
       ]
     },
@@ -577,7 +901,13 @@
           "controllerName": "FinanceAccountProfileController",
           "templateUrl": "src/app/generated/modules/finance/account-profile/account-profile.html",
           "legacyCode": "FINANCE_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "batch-http",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 101
         },
         {
           "key": "case-management",
@@ -587,7 +917,13 @@
           "controllerName": "FinanceCaseManagementController",
           "templateUrl": "src/app/generated/modules/finance/case-management/case-management.html",
           "legacyCode": "FINANCE_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "report-builder",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 113
         },
         {
           "key": "contact-center",
@@ -597,7 +933,13 @@
           "controllerName": "FinanceContactCenterController",
           "templateUrl": "src/app/generated/modules/finance/contact-center/contact-center.html",
           "legacyCode": "FINANCE_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "http-cached",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 105
         },
         {
           "key": "campaign-review",
@@ -607,7 +949,13 @@
           "controllerName": "FinanceCampaignReviewController",
           "templateUrl": "src/app/generated/modules/finance/campaign-review/campaign-review.html",
           "legacyCode": "FINANCE_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 117
         },
         {
           "key": "lead-routing",
@@ -617,7 +965,13 @@
           "controllerName": "FinanceLeadRoutingController",
           "templateUrl": "src/app/generated/modules/finance/lead-routing/lead-routing.html",
           "legacyCode": "FINANCE_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "import-preview",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 129
         },
         {
           "key": "territory-planning",
@@ -627,7 +981,13 @@
           "controllerName": "FinanceTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/finance/territory-planning/territory-planning.html",
           "legacyCode": "FINANCE_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "batch-http",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 141
         },
         {
           "key": "contract-workbench",
@@ -637,7 +997,13 @@
           "controllerName": "FinanceContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/finance/contract-workbench/contract-workbench.html",
           "legacyCode": "FINANCE_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 103
         },
         {
           "key": "risk-scorecard",
@@ -647,7 +1013,13 @@
           "controllerName": "FinanceRiskScorecardController",
           "templateUrl": "src/app/generated/modules/finance/risk-scorecard/risk-scorecard.html",
           "legacyCode": "FINANCE_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 95
         },
         {
           "key": "renewal-pipeline",
@@ -657,7 +1029,13 @@
           "controllerName": "FinanceRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/finance/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "FINANCE_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 107
         },
         {
           "key": "service-calendar",
@@ -667,7 +1045,13 @@
           "controllerName": "FinanceServiceCalendarController",
           "templateUrl": "src/app/generated/modules/finance/service-calendar/service-calendar.html",
           "legacyCode": "FINANCE_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 119
         },
         {
           "key": "data-quality",
@@ -677,7 +1061,13 @@
           "controllerName": "FinanceDataQualityController",
           "templateUrl": "src/app/generated/modules/finance/data-quality/data-quality.html",
           "legacyCode": "FINANCE_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 131
         },
         {
           "key": "interaction-audit",
@@ -687,7 +1077,13 @@
           "controllerName": "FinanceInteractionAuditController",
           "templateUrl": "src/app/generated/modules/finance/interaction-audit/interaction-audit.html",
           "legacyCode": "FINANCE_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "report-builder",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 143
         },
         {
           "key": "quote-desk",
@@ -697,7 +1093,13 @@
           "controllerName": "FinanceQuoteDeskController",
           "templateUrl": "src/app/generated/modules/finance/quote-desk/quote-desk.html",
           "legacyCode": "FINANCE_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 135
         },
         {
           "key": "approval-board",
@@ -707,7 +1109,13 @@
           "controllerName": "FinanceApprovalBoardController",
           "templateUrl": "src/app/generated/modules/finance/approval-board/approval-board.html",
           "legacyCode": "FINANCE_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 147
         },
         {
           "key": "attachment-vault",
@@ -717,7 +1125,13 @@
           "controllerName": "FinanceAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/finance/attachment-vault/attachment-vault.html",
           "legacyCode": "FINANCE_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "import-preview",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 159
         },
         {
           "key": "notification-rules",
@@ -727,7 +1141,13 @@
           "controllerName": "FinanceNotificationRulesController",
           "templateUrl": "src/app/generated/modules/finance/notification-rules/notification-rules.html",
           "legacyCode": "FINANCE_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 171
         },
         {
           "key": "sla-monitor",
@@ -737,7 +1157,13 @@
           "controllerName": "FinanceSlaMonitorController",
           "templateUrl": "src/app/generated/modules/finance/sla-monitor/sla-monitor.html",
           "legacyCode": "FINANCE_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 133
         },
         {
           "key": "exception-queue",
@@ -747,7 +1173,13 @@
           "controllerName": "FinanceExceptionQueueController",
           "templateUrl": "src/app/generated/modules/finance/exception-queue/exception-queue.html",
           "legacyCode": "FINANCE_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "http-cached",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 125
         }
       ]
     },
@@ -764,7 +1196,13 @@
           "controllerName": "HrAccountProfileController",
           "templateUrl": "src/app/generated/modules/hr/account-profile/account-profile.html",
           "legacyCode": "HR_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 99
         },
         {
           "key": "case-management",
@@ -774,7 +1212,13 @@
           "controllerName": "HrCaseManagementController",
           "templateUrl": "src/app/generated/modules/hr/case-management/case-management.html",
           "legacyCode": "HR_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "http-cached",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 91
         },
         {
           "key": "contact-center",
@@ -784,7 +1228,13 @@
           "controllerName": "HrContactCenterController",
           "templateUrl": "src/app/generated/modules/hr/contact-center/contact-center.html",
           "legacyCode": "HR_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 103
         },
         {
           "key": "campaign-review",
@@ -794,7 +1244,13 @@
           "controllerName": "HrCampaignReviewController",
           "templateUrl": "src/app/generated/modules/hr/campaign-review/campaign-review.html",
           "legacyCode": "HR_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "report-builder",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 115
         },
         {
           "key": "lead-routing",
@@ -804,7 +1260,13 @@
           "controllerName": "HrLeadRoutingController",
           "templateUrl": "src/app/generated/modules/hr/lead-routing/lead-routing.html",
           "legacyCode": "HR_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "batch-http",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 127
         },
         {
           "key": "territory-planning",
@@ -814,7 +1276,13 @@
           "controllerName": "HrTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/hr/territory-planning/territory-planning.html",
           "legacyCode": "HR_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 139
         },
         {
           "key": "contract-workbench",
@@ -824,7 +1292,13 @@
           "controllerName": "HrContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/hr/contract-workbench/contract-workbench.html",
           "legacyCode": "HR_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "import-preview",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 131
         },
         {
           "key": "risk-scorecard",
@@ -834,7 +1308,13 @@
           "controllerName": "HrRiskScorecardController",
           "templateUrl": "src/app/generated/modules/hr/risk-scorecard/risk-scorecard.html",
           "legacyCode": "HR_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 143
         },
         {
           "key": "renewal-pipeline",
@@ -844,7 +1324,13 @@
           "controllerName": "HrRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/hr/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "HR_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 105
         },
         {
           "key": "service-calendar",
@@ -854,7 +1340,13 @@
           "controllerName": "HrServiceCalendarController",
           "templateUrl": "src/app/generated/modules/hr/service-calendar/service-calendar.html",
           "legacyCode": "HR_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 117
         },
         {
           "key": "data-quality",
@@ -864,7 +1356,13 @@
           "controllerName": "HrDataQualityController",
           "templateUrl": "src/app/generated/modules/hr/data-quality/data-quality.html",
           "legacyCode": "HR_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 129
         },
         {
           "key": "interaction-audit",
@@ -874,7 +1372,13 @@
           "controllerName": "HrInteractionAuditController",
           "templateUrl": "src/app/generated/modules/hr/interaction-audit/interaction-audit.html",
           "legacyCode": "HR_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 121
         },
         {
           "key": "quote-desk",
@@ -884,7 +1388,13 @@
           "controllerName": "HrQuoteDeskController",
           "templateUrl": "src/app/generated/modules/hr/quote-desk/quote-desk.html",
           "legacyCode": "HR_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 133
         },
         {
           "key": "approval-board",
@@ -894,7 +1404,13 @@
           "controllerName": "HrApprovalBoardController",
           "templateUrl": "src/app/generated/modules/hr/approval-board/approval-board.html",
           "legacyCode": "HR_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "report-builder",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 145
         },
         {
           "key": "attachment-vault",
@@ -904,7 +1420,13 @@
           "controllerName": "HrAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/hr/attachment-vault/attachment-vault.html",
           "legacyCode": "HR_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 157
         },
         {
           "key": "notification-rules",
@@ -914,7 +1436,13 @@
           "controllerName": "HrNotificationRulesController",
           "templateUrl": "src/app/generated/modules/hr/notification-rules/notification-rules.html",
           "legacyCode": "HR_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 169
         },
         {
           "key": "sla-monitor",
@@ -924,7 +1452,13 @@
           "controllerName": "HrSlaMonitorController",
           "templateUrl": "src/app/generated/modules/hr/sla-monitor/sla-monitor.html",
           "legacyCode": "HR_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "import-preview",
+          "serviceStyle": "http-cached",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 161
         },
         {
           "key": "exception-queue",
@@ -934,7 +1468,13 @@
           "controllerName": "HrExceptionQueueController",
           "templateUrl": "src/app/generated/modules/hr/exception-queue/exception-queue.html",
           "legacyCode": "HR_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 173
         }
       ]
     },
@@ -951,7 +1491,13 @@
           "controllerName": "ReportingAccountProfileController",
           "templateUrl": "src/app/generated/modules/reporting/account-profile/account-profile.html",
           "legacyCode": "REPORTING_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "http-cached",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 77
         },
         {
           "key": "case-management",
@@ -961,7 +1507,13 @@
           "controllerName": "ReportingCaseManagementController",
           "templateUrl": "src/app/generated/modules/reporting/case-management/case-management.html",
           "legacyCode": "REPORTING_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 89
         },
         {
           "key": "contact-center",
@@ -971,7 +1523,13 @@
           "controllerName": "ReportingContactCenterController",
           "templateUrl": "src/app/generated/modules/reporting/contact-center/contact-center.html",
           "legacyCode": "REPORTING_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 101
         },
         {
           "key": "campaign-review",
@@ -981,7 +1539,13 @@
           "controllerName": "ReportingCampaignReviewController",
           "templateUrl": "src/app/generated/modules/reporting/campaign-review/campaign-review.html",
           "legacyCode": "REPORTING_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "batch-http",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 113
         },
         {
           "key": "lead-routing",
@@ -991,7 +1555,13 @@
           "controllerName": "ReportingLeadRoutingController",
           "templateUrl": "src/app/generated/modules/reporting/lead-routing/lead-routing.html",
           "legacyCode": "REPORTING_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 125
         },
         {
           "key": "territory-planning",
@@ -1001,7 +1571,13 @@
           "controllerName": "ReportingTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/reporting/territory-planning/territory-planning.html",
           "legacyCode": "REPORTING_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "report-builder",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 117
         },
         {
           "key": "contract-workbench",
@@ -1011,7 +1587,13 @@
           "controllerName": "ReportingContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/reporting/contract-workbench/contract-workbench.html",
           "legacyCode": "REPORTING_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 129
         },
         {
           "key": "risk-scorecard",
@@ -1021,7 +1603,13 @@
           "controllerName": "ReportingRiskScorecardController",
           "templateUrl": "src/app/generated/modules/reporting/risk-scorecard/risk-scorecard.html",
           "legacyCode": "REPORTING_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 141
         },
         {
           "key": "renewal-pipeline",
@@ -1031,7 +1619,13 @@
           "controllerName": "ReportingRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/reporting/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "REPORTING_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "import-preview",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 153
         },
         {
           "key": "service-calendar",
@@ -1041,7 +1635,13 @@
           "controllerName": "ReportingServiceCalendarController",
           "templateUrl": "src/app/generated/modules/reporting/service-calendar/service-calendar.html",
           "legacyCode": "REPORTING_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 165
         },
         {
           "key": "data-quality",
@@ -1051,7 +1651,13 @@
           "controllerName": "ReportingDataQualityController",
           "templateUrl": "src/app/generated/modules/reporting/data-quality/data-quality.html",
           "legacyCode": "REPORTING_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 107
         },
         {
           "key": "interaction-audit",
@@ -1061,7 +1667,13 @@
           "controllerName": "ReportingInteractionAuditController",
           "templateUrl": "src/app/generated/modules/reporting/interaction-audit/interaction-audit.html",
           "legacyCode": "REPORTING_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 119
         },
         {
           "key": "quote-desk",
@@ -1071,7 +1683,13 @@
           "controllerName": "ReportingQuoteDeskController",
           "templateUrl": "src/app/generated/modules/reporting/quote-desk/quote-desk.html",
           "legacyCode": "REPORTING_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 131
         },
         {
           "key": "approval-board",
@@ -1081,7 +1699,13 @@
           "controllerName": "ReportingApprovalBoardController",
           "templateUrl": "src/app/generated/modules/reporting/approval-board/approval-board.html",
           "legacyCode": "REPORTING_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 143
         },
         {
           "key": "attachment-vault",
@@ -1091,7 +1715,13 @@
           "controllerName": "ReportingAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/reporting/attachment-vault/attachment-vault.html",
           "legacyCode": "REPORTING_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 155
         },
         {
           "key": "notification-rules",
@@ -1101,7 +1731,13 @@
           "controllerName": "ReportingNotificationRulesController",
           "templateUrl": "src/app/generated/modules/reporting/notification-rules/notification-rules.html",
           "legacyCode": "REPORTING_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "report-builder",
+          "serviceStyle": "http-cached",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 147
         },
         {
           "key": "sla-monitor",
@@ -1111,7 +1747,13 @@
           "controllerName": "ReportingSlaMonitorController",
           "templateUrl": "src/app/generated/modules/reporting/sla-monitor/sla-monitor.html",
           "legacyCode": "REPORTING_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 159
         },
         {
           "key": "exception-queue",
@@ -1121,7 +1763,13 @@
           "controllerName": "ReportingExceptionQueueController",
           "templateUrl": "src/app/generated/modules/reporting/exception-queue/exception-queue.html",
           "legacyCode": "REPORTING_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 171
         }
       ]
     },
@@ -1138,7 +1786,13 @@
           "controllerName": "WorkflowAccountProfileController",
           "templateUrl": "src/app/generated/modules/workflow/account-profile/account-profile.html",
           "legacyCode": "WORKFLOW_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "import-preview",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 125
         },
         {
           "key": "case-management",
@@ -1148,7 +1802,13 @@
           "controllerName": "WorkflowCaseManagementController",
           "templateUrl": "src/app/generated/modules/workflow/case-management/case-management.html",
           "legacyCode": "WORKFLOW_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 137
         },
         {
           "key": "contact-center",
@@ -1158,7 +1818,13 @@
           "controllerName": "WorkflowContactCenterController",
           "templateUrl": "src/app/generated/modules/workflow/contact-center/contact-center.html",
           "legacyCode": "WORKFLOW_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "batch-http",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 99
         },
         {
           "key": "campaign-review",
@@ -1168,7 +1834,13 @@
           "controllerName": "WorkflowCampaignReviewController",
           "templateUrl": "src/app/generated/modules/workflow/campaign-review/campaign-review.html",
           "legacyCode": "WORKFLOW_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 111
         },
         {
           "key": "lead-routing",
@@ -1178,7 +1850,13 @@
           "controllerName": "WorkflowLeadRoutingController",
           "templateUrl": "src/app/generated/modules/workflow/lead-routing/lead-routing.html",
           "legacyCode": "WORKFLOW_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 103
         },
         {
           "key": "territory-planning",
@@ -1188,7 +1866,13 @@
           "controllerName": "WorkflowTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/workflow/territory-planning/territory-planning.html",
           "legacyCode": "WORKFLOW_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 115
         },
         {
           "key": "contract-workbench",
@@ -1198,7 +1882,13 @@
           "controllerName": "WorkflowContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/workflow/contract-workbench/contract-workbench.html",
           "legacyCode": "WORKFLOW_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 127
         },
         {
           "key": "risk-scorecard",
@@ -1208,7 +1898,13 @@
           "controllerName": "WorkflowRiskScorecardController",
           "templateUrl": "src/app/generated/modules/workflow/risk-scorecard/risk-scorecard.html",
           "legacyCode": "WORKFLOW_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "report-builder",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 139
         },
         {
           "key": "renewal-pipeline",
@@ -1218,7 +1914,13 @@
           "controllerName": "WorkflowRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/workflow/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "WORKFLOW_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 151
         },
         {
           "key": "service-calendar",
@@ -1228,7 +1930,13 @@
           "controllerName": "WorkflowServiceCalendarController",
           "templateUrl": "src/app/generated/modules/workflow/service-calendar/service-calendar.html",
           "legacyCode": "WORKFLOW_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 143
         },
         {
           "key": "data-quality",
@@ -1238,7 +1946,13 @@
           "controllerName": "WorkflowDataQualityController",
           "templateUrl": "src/app/generated/modules/workflow/data-quality/data-quality.html",
           "legacyCode": "WORKFLOW_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "import-preview",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 155
         },
         {
           "key": "interaction-audit",
@@ -1248,7 +1962,13 @@
           "controllerName": "WorkflowInteractionAuditController",
           "templateUrl": "src/app/generated/modules/workflow/interaction-audit/interaction-audit.html",
           "legacyCode": "WORKFLOW_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 167
         },
         {
           "key": "quote-desk",
@@ -1258,7 +1978,13 @@
           "controllerName": "WorkflowQuoteDeskController",
           "templateUrl": "src/app/generated/modules/workflow/quote-desk/quote-desk.html",
           "legacyCode": "WORKFLOW_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 129
         },
         {
           "key": "approval-board",
@@ -1268,7 +1994,13 @@
           "controllerName": "WorkflowApprovalBoardController",
           "templateUrl": "src/app/generated/modules/workflow/approval-board/approval-board.html",
           "legacyCode": "WORKFLOW_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 141
         },
         {
           "key": "attachment-vault",
@@ -1278,7 +2010,13 @@
           "controllerName": "WorkflowAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/workflow/attachment-vault/attachment-vault.html",
           "legacyCode": "WORKFLOW_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "http-cached",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 133
         },
         {
           "key": "notification-rules",
@@ -1288,7 +2026,13 @@
           "controllerName": "WorkflowNotificationRulesController",
           "templateUrl": "src/app/generated/modules/workflow/notification-rules/notification-rules.html",
           "legacyCode": "WORKFLOW_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 145
         },
         {
           "key": "sla-monitor",
@@ -1298,7 +2042,13 @@
           "controllerName": "WorkflowSlaMonitorController",
           "templateUrl": "src/app/generated/modules/workflow/sla-monitor/sla-monitor.html",
           "legacyCode": "WORKFLOW_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 157
         },
         {
           "key": "exception-queue",
@@ -1308,7 +2058,13 @@
           "controllerName": "WorkflowExceptionQueueController",
           "templateUrl": "src/app/generated/modules/workflow/exception-queue/exception-queue.html",
           "legacyCode": "WORKFLOW_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "report-builder",
+          "serviceStyle": "batch-http",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 169
         }
       ]
     },
@@ -1325,7 +2081,13 @@
           "controllerName": "SupportAccountProfileController",
           "templateUrl": "src/app/generated/modules/support/account-profile/account-profile.html",
           "legacyCode": "SUPPORT_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 123
         },
         {
           "key": "case-management",
@@ -1335,7 +2097,13 @@
           "controllerName": "SupportCaseManagementController",
           "templateUrl": "src/app/generated/modules/support/case-management/case-management.html",
           "legacyCode": "SUPPORT_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "batch-http",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 135
         },
         {
           "key": "contact-center",
@@ -1345,7 +2113,13 @@
           "controllerName": "SupportContactCenterController",
           "templateUrl": "src/app/generated/modules/support/contact-center/contact-center.html",
           "legacyCode": "SUPPORT_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "import-preview",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 147
         },
         {
           "key": "campaign-review",
@@ -1355,7 +2129,13 @@
           "controllerName": "SupportCampaignReviewController",
           "templateUrl": "src/app/generated/modules/support/campaign-review/campaign-review.html",
           "legacyCode": "SUPPORT_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 139
         },
         {
           "key": "lead-routing",
@@ -1365,7 +2145,13 @@
           "controllerName": "SupportLeadRoutingController",
           "templateUrl": "src/app/generated/modules/support/lead-routing/lead-routing.html",
           "legacyCode": "SUPPORT_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 101
         },
         {
           "key": "territory-planning",
@@ -1375,7 +2161,13 @@
           "controllerName": "SupportTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/support/territory-planning/territory-planning.html",
           "legacyCode": "SUPPORT_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 113
         },
         {
           "key": "contract-workbench",
@@ -1385,7 +2177,13 @@
           "controllerName": "SupportContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/support/contract-workbench/contract-workbench.html",
           "legacyCode": "SUPPORT_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 125
         },
         {
           "key": "risk-scorecard",
@@ -1395,7 +2193,13 @@
           "controllerName": "SupportRiskScorecardController",
           "templateUrl": "src/app/generated/modules/support/risk-scorecard/risk-scorecard.html",
           "legacyCode": "SUPPORT_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 137
         },
         {
           "key": "renewal-pipeline",
@@ -1405,7 +2209,13 @@
           "controllerName": "SupportRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/support/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "SUPPORT_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 129
         },
         {
           "key": "service-calendar",
@@ -1415,7 +2225,13 @@
           "controllerName": "SupportServiceCalendarController",
           "templateUrl": "src/app/generated/modules/support/service-calendar/service-calendar.html",
           "legacyCode": "SUPPORT_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "report-builder",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 141
         },
         {
           "key": "data-quality",
@@ -1425,7 +2241,13 @@
           "controllerName": "SupportDataQualityController",
           "templateUrl": "src/app/generated/modules/support/data-quality/data-quality.html",
           "legacyCode": "SUPPORT_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 153
         },
         {
           "key": "interaction-audit",
@@ -1435,7 +2257,13 @@
           "controllerName": "SupportInteractionAuditController",
           "templateUrl": "src/app/generated/modules/support/interaction-audit/interaction-audit.html",
           "legacyCode": "SUPPORT_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 165
         },
         {
           "key": "quote-desk",
@@ -1445,7 +2273,13 @@
           "controllerName": "SupportQuoteDeskController",
           "templateUrl": "src/app/generated/modules/support/quote-desk/quote-desk.html",
           "legacyCode": "SUPPORT_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "import-preview",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 177
         },
         {
           "key": "approval-board",
@@ -1455,7 +2289,13 @@
           "controllerName": "SupportApprovalBoardController",
           "templateUrl": "src/app/generated/modules/support/approval-board/approval-board.html",
           "legacyCode": "SUPPORT_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "http-cached",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 169
         },
         {
           "key": "attachment-vault",
@@ -1465,7 +2305,13 @@
           "controllerName": "SupportAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/support/attachment-vault/attachment-vault.html",
           "legacyCode": "SUPPORT_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 131
         },
         {
           "key": "notification-rules",
@@ -1475,7 +2321,13 @@
           "controllerName": "SupportNotificationRulesController",
           "templateUrl": "src/app/generated/modules/support/notification-rules/notification-rules.html",
           "legacyCode": "SUPPORT_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 143
         },
         {
           "key": "sla-monitor",
@@ -1485,7 +2337,13 @@
           "controllerName": "SupportSlaMonitorController",
           "templateUrl": "src/app/generated/modules/support/sla-monitor/sla-monitor.html",
           "legacyCode": "SUPPORT_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "batch-http",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 155
         },
         {
           "key": "exception-queue",
@@ -1495,7 +2353,13 @@
           "controllerName": "SupportExceptionQueueController",
           "templateUrl": "src/app/generated/modules/support/exception-queue/exception-queue.html",
           "legacyCode": "SUPPORT_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 167
         }
       ]
     },
@@ -1512,7 +2376,13 @@
           "controllerName": "AuditAccountProfileController",
           "templateUrl": "src/app/generated/modules/audit/account-profile/account-profile.html",
           "legacyCode": "AUDIT_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "batch-http",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 121
         },
         {
           "key": "case-management",
@@ -1522,7 +2392,13 @@
           "controllerName": "AuditCaseManagementController",
           "templateUrl": "src/app/generated/modules/audit/case-management/case-management.html",
           "legacyCode": "AUDIT_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "report-builder",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 133
         },
         {
           "key": "contact-center",
@@ -1532,7 +2408,13 @@
           "controllerName": "AuditContactCenterController",
           "templateUrl": "src/app/generated/modules/audit/contact-center/contact-center.html",
           "legacyCode": "AUDIT_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 125
         },
         {
           "key": "campaign-review",
@@ -1542,7 +2424,13 @@
           "controllerName": "AuditCampaignReviewController",
           "templateUrl": "src/app/generated/modules/audit/campaign-review/campaign-review.html",
           "legacyCode": "AUDIT_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 137
         },
         {
           "key": "lead-routing",
@@ -1552,7 +2440,13 @@
           "controllerName": "AuditLeadRoutingController",
           "templateUrl": "src/app/generated/modules/audit/lead-routing/lead-routing.html",
           "legacyCode": "AUDIT_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "import-preview",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 149
         },
         {
           "key": "territory-planning",
@@ -1562,7 +2456,13 @@
           "controllerName": "AuditTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/audit/territory-planning/territory-planning.html",
           "legacyCode": "AUDIT_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 161
         },
         {
           "key": "contract-workbench",
@@ -1572,7 +2472,13 @@
           "controllerName": "AuditContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/audit/contract-workbench/contract-workbench.html",
           "legacyCode": "AUDIT_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 123
         },
         {
           "key": "risk-scorecard",
@@ -1582,7 +2488,13 @@
           "controllerName": "AuditRiskScorecardController",
           "templateUrl": "src/app/generated/modules/audit/risk-scorecard/risk-scorecard.html",
           "legacyCode": "AUDIT_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 115
         },
         {
           "key": "renewal-pipeline",
@@ -1592,7 +2504,13 @@
           "controllerName": "AuditRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/audit/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "AUDIT_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 127
         },
         {
           "key": "service-calendar",
@@ -1602,7 +2520,13 @@
           "controllerName": "AuditServiceCalendarController",
           "templateUrl": "src/app/generated/modules/audit/service-calendar/service-calendar.html",
           "legacyCode": "AUDIT_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 139
         },
         {
           "key": "data-quality",
@@ -1612,7 +2536,13 @@
           "controllerName": "AuditDataQualityController",
           "templateUrl": "src/app/generated/modules/audit/data-quality/data-quality.html",
           "legacyCode": "AUDIT_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 151
         },
         {
           "key": "interaction-audit",
@@ -1622,7 +2552,13 @@
           "controllerName": "AuditInteractionAuditController",
           "templateUrl": "src/app/generated/modules/audit/interaction-audit/interaction-audit.html",
           "legacyCode": "AUDIT_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "report-builder",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 163
         },
         {
           "key": "quote-desk",
@@ -1632,7 +2568,13 @@
           "controllerName": "AuditQuoteDeskController",
           "templateUrl": "src/app/generated/modules/audit/quote-desk/quote-desk.html",
           "legacyCode": "AUDIT_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "http-cached",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 155
         },
         {
           "key": "approval-board",
@@ -1642,7 +2584,13 @@
           "controllerName": "AuditApprovalBoardController",
           "templateUrl": "src/app/generated/modules/audit/approval-board/approval-board.html",
           "legacyCode": "AUDIT_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 167
         },
         {
           "key": "attachment-vault",
@@ -1652,7 +2600,13 @@
           "controllerName": "AuditAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/audit/attachment-vault/attachment-vault.html",
           "legacyCode": "AUDIT_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "import-preview",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 179
         },
         {
           "key": "notification-rules",
@@ -1662,7 +2616,13 @@
           "controllerName": "AuditNotificationRulesController",
           "templateUrl": "src/app/generated/modules/audit/notification-rules/notification-rules.html",
           "legacyCode": "AUDIT_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "batch-http",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 191
         },
         {
           "key": "sla-monitor",
@@ -1672,7 +2632,13 @@
           "controllerName": "AuditSlaMonitorController",
           "templateUrl": "src/app/generated/modules/audit/sla-monitor/sla-monitor.html",
           "legacyCode": "AUDIT_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 153
         },
         {
           "key": "exception-queue",
@@ -1682,7 +2648,13 @@
           "controllerName": "AuditExceptionQueueController",
           "templateUrl": "src/app/generated/modules/audit/exception-queue/exception-queue.html",
           "legacyCode": "AUDIT_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "http-cached",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 145
         }
       ]
     },
@@ -1699,7 +2671,13 @@
           "controllerName": "AdminAccountProfileController",
           "templateUrl": "src/app/generated/modules/admin/account-profile/account-profile.html",
           "legacyCode": "ADMIN_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 119
         },
         {
           "key": "case-management",
@@ -1709,7 +2687,13 @@
           "controllerName": "AdminCaseManagementController",
           "templateUrl": "src/app/generated/modules/admin/case-management/case-management.html",
           "legacyCode": "ADMIN_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 111
         },
         {
           "key": "contact-center",
@@ -1719,7 +2703,13 @@
           "controllerName": "AdminContactCenterController",
           "templateUrl": "src/app/generated/modules/admin/contact-center/contact-center.html",
           "legacyCode": "ADMIN_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 123
         },
         {
           "key": "campaign-review",
@@ -1729,7 +2719,13 @@
           "controllerName": "AdminCampaignReviewController",
           "templateUrl": "src/app/generated/modules/admin/campaign-review/campaign-review.html",
           "legacyCode": "ADMIN_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "report-builder",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 135
         },
         {
           "key": "lead-routing",
@@ -1739,7 +2735,13 @@
           "controllerName": "AdminLeadRoutingController",
           "templateUrl": "src/app/generated/modules/admin/lead-routing/lead-routing.html",
           "legacyCode": "ADMIN_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 147
         },
         {
           "key": "territory-planning",
@@ -1749,7 +2751,13 @@
           "controllerName": "AdminTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/admin/territory-planning/territory-planning.html",
           "legacyCode": "ADMIN_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 159
         },
         {
           "key": "contract-workbench",
@@ -1759,7 +2767,13 @@
           "controllerName": "AdminContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/admin/contract-workbench/contract-workbench.html",
           "legacyCode": "ADMIN_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "import-preview",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 151
         },
         {
           "key": "risk-scorecard",
@@ -1769,7 +2783,13 @@
           "controllerName": "AdminRiskScorecardController",
           "templateUrl": "src/app/generated/modules/admin/risk-scorecard/risk-scorecard.html",
           "legacyCode": "ADMIN_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 163
         },
         {
           "key": "renewal-pipeline",
@@ -1779,7 +2799,13 @@
           "controllerName": "AdminRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/admin/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "ADMIN_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 125
         },
         {
           "key": "service-calendar",
@@ -1789,7 +2815,13 @@
           "controllerName": "AdminServiceCalendarController",
           "templateUrl": "src/app/generated/modules/admin/service-calendar/service-calendar.html",
           "legacyCode": "ADMIN_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 137
         },
         {
           "key": "data-quality",
@@ -1799,7 +2831,13 @@
           "controllerName": "AdminDataQualityController",
           "templateUrl": "src/app/generated/modules/admin/data-quality/data-quality.html",
           "legacyCode": "ADMIN_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 149
         },
         {
           "key": "interaction-audit",
@@ -1809,7 +2847,13 @@
           "controllerName": "AdminInteractionAuditController",
           "templateUrl": "src/app/generated/modules/admin/interaction-audit/interaction-audit.html",
           "legacyCode": "ADMIN_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "http-cached",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 141
         },
         {
           "key": "quote-desk",
@@ -1819,7 +2863,13 @@
           "controllerName": "AdminQuoteDeskController",
           "templateUrl": "src/app/generated/modules/admin/quote-desk/quote-desk.html",
           "legacyCode": "ADMIN_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 153
         },
         {
           "key": "approval-board",
@@ -1829,7 +2879,13 @@
           "controllerName": "AdminApprovalBoardController",
           "templateUrl": "src/app/generated/modules/admin/approval-board/approval-board.html",
           "legacyCode": "ADMIN_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "report-builder",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 165
         },
         {
           "key": "attachment-vault",
@@ -1839,7 +2895,13 @@
           "controllerName": "AdminAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/admin/attachment-vault/attachment-vault.html",
           "legacyCode": "ADMIN_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "batch-http",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 177
         },
         {
           "key": "notification-rules",
@@ -1849,7 +2911,13 @@
           "controllerName": "AdminNotificationRulesController",
           "templateUrl": "src/app/generated/modules/admin/notification-rules/notification-rules.html",
           "legacyCode": "ADMIN_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 189
         },
         {
           "key": "sla-monitor",
@@ -1859,7 +2927,13 @@
           "controllerName": "AdminSlaMonitorController",
           "templateUrl": "src/app/generated/modules/admin/sla-monitor/sla-monitor.html",
           "legacyCode": "ADMIN_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "import-preview",
+          "serviceStyle": "http-cached",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 181
         },
         {
           "key": "exception-queue",
@@ -1869,7 +2943,13 @@
           "controllerName": "AdminExceptionQueueController",
           "templateUrl": "src/app/generated/modules/admin/exception-queue/exception-queue.html",
           "legacyCode": "ADMIN_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 193
         }
       ]
     },
@@ -1886,7 +2966,13 @@
           "controllerName": "ProcurementAccountProfileController",
           "templateUrl": "src/app/generated/modules/procurement/account-profile/account-profile.html",
           "legacyCode": "PROCUREMENT_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "http-cached",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 97
         },
         {
           "key": "case-management",
@@ -1896,7 +2982,13 @@
           "controllerName": "ProcurementCaseManagementController",
           "templateUrl": "src/app/generated/modules/procurement/case-management/case-management.html",
           "legacyCode": "PROCUREMENT_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 109
         },
         {
           "key": "contact-center",
@@ -1906,7 +2998,13 @@
           "controllerName": "ProcurementContactCenterController",
           "templateUrl": "src/app/generated/modules/procurement/contact-center/contact-center.html",
           "legacyCode": "PROCUREMENT_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 121
         },
         {
           "key": "campaign-review",
@@ -1916,7 +3014,13 @@
           "controllerName": "ProcurementCampaignReviewController",
           "templateUrl": "src/app/generated/modules/procurement/campaign-review/campaign-review.html",
           "legacyCode": "PROCUREMENT_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 133
         },
         {
           "key": "lead-routing",
@@ -1926,7 +3030,13 @@
           "controllerName": "ProcurementLeadRoutingController",
           "templateUrl": "src/app/generated/modules/procurement/lead-routing/lead-routing.html",
           "legacyCode": "PROCUREMENT_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 145
         },
         {
           "key": "territory-planning",
@@ -1936,7 +3046,13 @@
           "controllerName": "ProcurementTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/procurement/territory-planning/territory-planning.html",
           "legacyCode": "PROCUREMENT_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "report-builder",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 137
         },
         {
           "key": "contract-workbench",
@@ -1946,7 +3062,13 @@
           "controllerName": "ProcurementContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/procurement/contract-workbench/contract-workbench.html",
           "legacyCode": "PROCUREMENT_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 149
         },
         {
           "key": "risk-scorecard",
@@ -1956,7 +3078,13 @@
           "controllerName": "ProcurementRiskScorecardController",
           "templateUrl": "src/app/generated/modules/procurement/risk-scorecard/risk-scorecard.html",
           "legacyCode": "PROCUREMENT_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 161
         },
         {
           "key": "renewal-pipeline",
@@ -1966,7 +3094,13 @@
           "controllerName": "ProcurementRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/procurement/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "PROCUREMENT_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "import-preview",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 173
         },
         {
           "key": "service-calendar",
@@ -1976,7 +3110,13 @@
           "controllerName": "ProcurementServiceCalendarController",
           "templateUrl": "src/app/generated/modules/procurement/service-calendar/service-calendar.html",
           "legacyCode": "PROCUREMENT_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 185
         },
         {
           "key": "data-quality",
@@ -1986,7 +3126,13 @@
           "controllerName": "ProcurementDataQualityController",
           "templateUrl": "src/app/generated/modules/procurement/data-quality/data-quality.html",
           "legacyCode": "PROCUREMENT_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "http-cached",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 127
         },
         {
           "key": "interaction-audit",
@@ -1996,7 +3142,13 @@
           "controllerName": "ProcurementInteractionAuditController",
           "templateUrl": "src/app/generated/modules/procurement/interaction-audit/interaction-audit.html",
           "legacyCode": "PROCUREMENT_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 139
         },
         {
           "key": "quote-desk",
@@ -2006,7 +3158,13 @@
           "controllerName": "ProcurementQuoteDeskController",
           "templateUrl": "src/app/generated/modules/procurement/quote-desk/quote-desk.html",
           "legacyCode": "PROCUREMENT_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 151
         },
         {
           "key": "approval-board",
@@ -2016,7 +3174,13 @@
           "controllerName": "ProcurementApprovalBoardController",
           "templateUrl": "src/app/generated/modules/procurement/approval-board/approval-board.html",
           "legacyCode": "PROCUREMENT_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "batch-http",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 163
         },
         {
           "key": "attachment-vault",
@@ -2026,7 +3190,13 @@
           "controllerName": "ProcurementAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/procurement/attachment-vault/attachment-vault.html",
           "legacyCode": "PROCUREMENT_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 175
         },
         {
           "key": "notification-rules",
@@ -2036,7 +3206,13 @@
           "controllerName": "ProcurementNotificationRulesController",
           "templateUrl": "src/app/generated/modules/procurement/notification-rules/notification-rules.html",
           "legacyCode": "PROCUREMENT_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "report-builder",
+          "serviceStyle": "http-cached",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 167
         },
         {
           "key": "sla-monitor",
@@ -2046,7 +3222,13 @@
           "controllerName": "ProcurementSlaMonitorController",
           "templateUrl": "src/app/generated/modules/procurement/sla-monitor/sla-monitor.html",
           "legacyCode": "PROCUREMENT_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 179
         },
         {
           "key": "exception-queue",
@@ -2056,7 +3238,13 @@
           "controllerName": "ProcurementExceptionQueueController",
           "templateUrl": "src/app/generated/modules/procurement/exception-queue/exception-queue.html",
           "legacyCode": "PROCUREMENT_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 191
         }
       ]
     },
@@ -2073,7 +3261,13 @@
           "controllerName": "RiskAccountProfileController",
           "templateUrl": "src/app/generated/modules/risk/account-profile/account-profile.html",
           "legacyCode": "RISK_ACCOUNT_PROFILE_001",
-          "routeWeight": 1
+          "routeWeight": 1,
+          "uiVariant": "import-preview",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 145
         },
         {
           "key": "case-management",
@@ -2083,7 +3277,13 @@
           "controllerName": "RiskCaseManagementController",
           "templateUrl": "src/app/generated/modules/risk/case-management/case-management.html",
           "legacyCode": "RISK_CASE_MANAGEMENT_002",
-          "routeWeight": 2
+          "routeWeight": 2,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 1,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 157
         },
         {
           "key": "contact-center",
@@ -2093,7 +3293,13 @@
           "controllerName": "RiskContactCenterController",
           "templateUrl": "src/app/generated/modules/risk/contact-center/contact-center.html",
           "legacyCode": "RISK_CONTACT_CENTER_003",
-          "routeWeight": 3
+          "routeWeight": 3,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "batch-http",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 119
         },
         {
           "key": "campaign-review",
@@ -2103,7 +3309,13 @@
           "controllerName": "RiskCampaignReviewController",
           "templateUrl": "src/app/generated/modules/risk/campaign-review/campaign-review.html",
           "legacyCode": "RISK_CAMPAIGN_REVIEW_004",
-          "routeWeight": 4
+          "routeWeight": 4,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 131
         },
         {
           "key": "lead-routing",
@@ -2113,7 +3325,13 @@
           "controllerName": "RiskLeadRoutingController",
           "templateUrl": "src/app/generated/modules/risk/lead-routing/lead-routing.html",
           "legacyCode": "RISK_LEAD_ROUTING_005",
-          "routeWeight": 5
+          "routeWeight": 5,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "http-cached",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 123
         },
         {
           "key": "territory-planning",
@@ -2123,7 +3341,13 @@
           "controllerName": "RiskTerritoryPlanningController",
           "templateUrl": "src/app/generated/modules/risk/territory-planning/territory-planning.html",
           "legacyCode": "RISK_TERRITORY_PLANNING_006",
-          "routeWeight": 6
+          "routeWeight": 6,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 135
         },
         {
           "key": "contract-workbench",
@@ -2133,7 +3357,13 @@
           "controllerName": "RiskContractWorkbenchController",
           "templateUrl": "src/app/generated/modules/risk/contract-workbench/contract-workbench.html",
           "legacyCode": "RISK_CONTRACT_WORKBENCH_007",
-          "routeWeight": 7
+          "routeWeight": 7,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 2,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 147
         },
         {
           "key": "risk-scorecard",
@@ -2143,7 +3373,13 @@
           "controllerName": "RiskRiskScorecardController",
           "templateUrl": "src/app/generated/modules/risk/risk-scorecard/risk-scorecard.html",
           "legacyCode": "RISK_RISK_SCORECARD_008",
-          "routeWeight": 8
+          "routeWeight": 8,
+          "uiVariant": "report-builder",
+          "serviceStyle": "batch-http",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 159
         },
         {
           "key": "renewal-pipeline",
@@ -2153,7 +3389,13 @@
           "controllerName": "RiskRenewalPipelineController",
           "templateUrl": "src/app/generated/modules/risk/renewal-pipeline/renewal-pipeline.html",
           "legacyCode": "RISK_RENEWAL_PIPELINE_009",
-          "routeWeight": 9
+          "routeWeight": 9,
+          "uiVariant": "permission-matrix",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 171
         },
         {
           "key": "service-calendar",
@@ -2163,7 +3405,13 @@
           "controllerName": "RiskServiceCalendarController",
           "templateUrl": "src/app/generated/modules/risk/service-calendar/service-calendar.html",
           "legacyCode": "RISK_SERVICE_CALENDAR_010",
-          "routeWeight": 10
+          "routeWeight": 10,
+          "uiVariant": "calendar-scheduler",
+          "serviceStyle": "http-cached",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 163
         },
         {
           "key": "data-quality",
@@ -2173,7 +3421,13 @@
           "controllerName": "RiskDataQualityController",
           "templateUrl": "src/app/generated/modules/risk/data-quality/data-quality.html",
           "legacyCode": "RISK_DATA_QUALITY_011",
-          "routeWeight": 11
+          "routeWeight": 11,
+          "uiVariant": "import-preview",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 175
         },
         {
           "key": "interaction-audit",
@@ -2183,7 +3437,13 @@
           "controllerName": "RiskInteractionAuditController",
           "templateUrl": "src/app/generated/modules/risk/interaction-audit/interaction-audit.html",
           "legacyCode": "RISK_INTERACTION_AUDIT_012",
-          "routeWeight": 12
+          "routeWeight": 12,
+          "uiVariant": "modal-approval",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 3,
+          "usesModal": true,
+          "usesResource": true,
+          "complexityScore": 187
         },
         {
           "key": "quote-desk",
@@ -2193,7 +3453,13 @@
           "controllerName": "RiskQuoteDeskController",
           "templateUrl": "src/app/generated/modules/risk/quote-desk/quote-desk.html",
           "legacyCode": "RISK_QUOTE_DESK_013",
-          "routeWeight": 13
+          "routeWeight": 13,
+          "uiVariant": "data-grid-drawer",
+          "serviceStyle": "batch-http",
+          "routeDepth": 4,
+          "usesModal": true,
+          "usesResource": false,
+          "complexityScore": 149
         },
         {
           "key": "approval-board",
@@ -2203,7 +3469,13 @@
           "controllerName": "RiskApprovalBoardController",
           "templateUrl": "src/app/generated/modules/risk/approval-board/approval-board.html",
           "legacyCode": "RISK_APPROVAL_BOARD_014",
-          "routeWeight": 14
+          "routeWeight": 14,
+          "uiVariant": "multi-step-wizard",
+          "serviceStyle": "event-sourced",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 161
         },
         {
           "key": "attachment-vault",
@@ -2213,7 +3485,13 @@
           "controllerName": "RiskAttachmentVaultController",
           "templateUrl": "src/app/generated/modules/risk/attachment-vault/attachment-vault.html",
           "legacyCode": "RISK_ATTACHMENT_VAULT_015",
-          "routeWeight": 15
+          "routeWeight": 15,
+          "uiVariant": "kanban-workflow",
+          "serviceStyle": "http-cached",
+          "routeDepth": 2,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 153
         },
         {
           "key": "notification-rules",
@@ -2223,7 +3501,13 @@
           "controllerName": "RiskNotificationRulesController",
           "templateUrl": "src/app/generated/modules/risk/notification-rules/notification-rules.html",
           "legacyCode": "RISK_NOTIFICATION_RULES_016",
-          "routeWeight": 16
+          "routeWeight": 16,
+          "uiVariant": "tree-detail",
+          "serviceStyle": "resource-adapter",
+          "routeDepth": 3,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 165
         },
         {
           "key": "sla-monitor",
@@ -2233,7 +3517,13 @@
           "controllerName": "RiskSlaMonitorController",
           "templateUrl": "src/app/generated/modules/risk/sla-monitor/sla-monitor.html",
           "legacyCode": "RISK_SLA_MONITOR_017",
-          "routeWeight": 17
+          "routeWeight": 17,
+          "uiVariant": "audit-timeline",
+          "serviceStyle": "hybrid-resource",
+          "routeDepth": 4,
+          "usesModal": false,
+          "usesResource": true,
+          "complexityScore": 177
         },
         {
           "key": "exception-queue",
@@ -2243,7 +3533,13 @@
           "controllerName": "RiskExceptionQueueController",
           "templateUrl": "src/app/generated/modules/risk/exception-queue/exception-queue.html",
           "legacyCode": "RISK_EXCEPTION_QUEUE_018",
-          "routeWeight": 18
+          "routeWeight": 18,
+          "uiVariant": "report-builder",
+          "serviceStyle": "batch-http",
+          "routeDepth": 1,
+          "usesModal": false,
+          "usesResource": false,
+          "complexityScore": 189
         }
       ]
     }
@@ -2251,6 +3547,8 @@
   "metrics": {
     "domainCount": 12,
     "featureCount": 216,
+    "uiVariantCount": 10,
+    "serviceStyleCount": 5,
     "generatedAt": "2026-07-09T00:00:00.000Z"
   }
 });

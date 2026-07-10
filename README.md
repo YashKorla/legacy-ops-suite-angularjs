@@ -11,6 +11,7 @@ npm run build
 npm test
 npm run e2e
 npm run loc
+npm run complexity-report
 npm run serve
 ```
 
@@ -32,3 +33,7 @@ This project is intentionally not modern Angular. It is built around AngularJS `
 - `node_modules`, `dist`, and `coverage` are not counted as application lines.
 - The mock API uses local JSON fixtures. No external database is required.
 - AngularJS is end-of-life, so dependency deprecation and audit warnings are expected for this type of sample.
+
+## Complexity Pack V2
+
+The generated app includes ten UI variants, richer mock API models, `$resource` adapters, providers, decorators, generated UI-Router states, and feature-level complexity metadata. See `docs/COMPLEXITY_MATRIX.md` for the matrix.

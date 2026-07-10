@@ -1,4 +1,4 @@
-<section class="legacy-generated-screen" ng-controller="HrCaseManagementController as vm">
+<section class="legacy-generated-screen variant-tree-detail" ng-controller="HrCaseManagementController as vm">
   <div class="legacy-toolbar">
     <input class="form-control" ng-model="vm.query.q" placeholder="Search Case Management">
     <select class="form-control" ng-model="vm.query.status">
@@ -12,31 +12,32 @@
     <button class="btn btn-primary" type="button" ng-click="vm.bulkApprove()">Bulk Approve</button>
     <button class="btn btn-link" type="button" ng-click="vm.exportRows()">Export</button>
   </div>
-
-  <div class="legacy-grid">
-    <table class="table table-condensed table-hover">
-      <thead>
-        <tr>
-          <th>Record</th>
-          <th>Owner</th>
-          <th>Status</th>
-          <th>Amount</th>
-          <th>Updated</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr ng-repeat="row in vm.rows" ng-click="vm.selectRecord(row, $event)" ng-class="{ active: vm.isSelected(row) }">
-          <td>{{ row.title }}</td>
-          <td>{{ row.owner }}</td>
-          <td>{{ row.status | hrCaseManagementLegacyLabel:'status' }}</td>
-          <td>{{ row.amount | currency }}</td>
-          <td>{{ row.updatedAt | date:'short' }}</td>
-          <td><button class="btn btn-xs btn-primary" type="button" ng-click="$event.stopPropagation(); vm.approve(row)">Approve</button></td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div class="legacy-card">
+    <strong>Variant:</strong> {{ vm.uiVariant }} /
+    <strong>Service:</strong> {{ vm.serviceStyle }} /
+    <strong>Complexity:</strong> {{ vm.complexityScore }}
   </div>
-
-  <hrCaseManagementPanel record="vm.activeRecord" options="{ extraTemplate: '<strong>Legacy extension slot</strong>' }"></hrCaseManagementPanel>
+  <div class="legacy-tree-layout">
+    <aside class="legacy-tree-panel">
+      <h3>Legacy Navigation Tree</h3>
+      <ul class="legacy-tree-list">
+        <li ng-repeat="node in vm.complexity.treeNodes">
+          <div class="legacy-tree-node" ng-class="{ active: vm.activeTreeNode.id === node.id }" ng-click="vm.selectTreeNode(node)">
+            {{ node.label }} <span class="badge">{{ node.children.length }}</span>
+          </div>
+          <ul>
+            <li ng-repeat="child in node.children">
+              <div class="legacy-tree-node" ng-click="vm.selectTreeNode(child)">{{ child.label }}</div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </aside>
+    <main class="legacy-card">
+      <h3>{{ vm.activeTreeNode.label || 'Select a tree node' }}</h3>
+      <p>{{ vm.activeTreeNode.description }}</p>
+      <hr-case-management-panel record="vm.activeRecord"></hr-case-management-panel>
+    </main>
+  </div>
 </section>

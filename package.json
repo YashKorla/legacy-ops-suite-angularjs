@@ -12,7 +12,8 @@
     "test": "npm run build && karma start karma.conf.js --single-run",
     "e2e": "npm run build && node test/e2e/smoke.js",
     "loc": "node scripts/line-count.js",
-    "verify": "npm run generate && npm run build && npm test && npm run e2e && npm run loc"
+    "complexity-report": "node scripts/complexity-report.js",
+    "verify": "npm run generate && npm run build && npm test && npm run e2e && npm run loc && npm run complexity-report"
   },
   "keywords": [
     "angularjs",

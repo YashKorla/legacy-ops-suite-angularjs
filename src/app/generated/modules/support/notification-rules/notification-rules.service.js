@@ -8,7 +8,8 @@
     '$filter',
     'ApiClient',
     'EventBus',
-    function SupportNotificationRulesLegacyService($q, $timeout, $cacheFactory, $filter, ApiClient, EventBus) {
+    'SupportNotificationRulesResourceAdapter',
+    function SupportNotificationRulesLegacyService($q, $timeout, $cacheFactory, $filter, ApiClient, EventBus, SupportNotificationRulesResourceAdapter) {
       var cache = $cacheFactory.get('SupportNotificationRulesLegacyServiceCache') || $cacheFactory('SupportNotificationRulesLegacyServiceCache');
       var apiPath = '/support/notification-rules';
       var legacyFieldMap = [
@@ -61,7 +62,13 @@
         currency: 'USD',
         retryLimit: 2,
         staleAfterMinutes: 45,
-        auditCode: "SUPPORT_NOTIFICATION_RULES_001"
+        auditCode: "SUPPORT_NOTIFICATION_RULES_001",
+        uiVariant: "multi-step-wizard",
+        serviceStyle: "hybrid-resource",
+        routeDepth: 3,
+        usesModal: false,
+        usesResource: true,
+        complexityScore: 143
       };
 
       function clone(value) {
@@ -133,6 +140,77 @@
             query: query
           });
           return clone(normalized);
+        });
+      }
+
+      function resourcePreview(options) {
+        if (!defaults.usesResource) {
+          return $q.when({
+            style: defaults.serviceStyle,
+            resourceEnabled: false,
+            items: []
+          });
+        }
+
+        return SupportNotificationRulesResourceAdapter.list(buildQuery(options)).then(function normalizeResourceList(response) {
+          var normalized = normalizeList(response);
+          normalized.resourceEnabled = true;
+          normalized.style = defaults.serviceStyle;
+          return normalized;
+        });
+      }
+
+      function complexityModel(options) {
+        var query = buildQuery(options);
+        return ApiClient.get(apiPath + '/complexity', { params: query }).then(function normalizeModel(model) {
+          model = angular.extend({
+          treeNodes: [],
+          calendarEvents: [],
+          reportDefinitions: [],
+          importBatches: [],
+          auditTrail: [],
+          workflowLanes: [],
+          permissionMatrix: [],
+          wizardSteps: [],
+          gridColumns: [],
+          integrationChecks: []
+        }, model || {});
+          model.metadata = angular.extend({}, model.metadata || {}, {
+            uiVariant: defaults.uiVariant,
+            serviceStyle: defaults.serviceStyle,
+            routeDepth: defaults.routeDepth,
+            usesModal: defaults.usesModal,
+            usesResource: defaults.usesResource,
+            complexityScore: defaults.complexityScore
+          });
+          return model;
+        }, function fallbackModel() {
+          return {
+          treeNodes: [],
+          calendarEvents: [],
+          reportDefinitions: [],
+          importBatches: [],
+          auditTrail: [],
+          workflowLanes: [],
+          permissionMatrix: [],
+          wizardSteps: [],
+          gridColumns: [],
+          integrationChecks: []
+        };
+        });
+      }
+
+      function variantMetadata() {
+        return angular.copy({
+          domain: defaults.domain,
+          feature: defaults.feature,
+          ownerGroup: defaults.ownerGroup,
+          uiVariant: defaults.uiVariant,
+          serviceStyle: defaults.serviceStyle,
+          routeDepth: defaults.routeDepth,
+          usesModal: defaults.usesModal,
+          usesResource: defaults.usesResource,
+          complexityScore: defaults.complexityScore
         });
       }
 
@@ -251,7 +329,8 @@
           feature: defaults.feature,
           rows: (records || []).map(normalizeRecord),
           rules: validationRules(),
-          workflow: workflowDefinition()
+          workflow: workflowDefinition(),
+          variant: variantMetadata()
         };
       }
 
@@ -266,7 +345,10 @@
         workflowDefinition: workflowDefinition,
         exportSnapshot: exportSnapshot,
         normalizeRecord: normalizeRecord,
-        buildAuditEnvelope: buildAuditEnvelope
+        buildAuditEnvelope: buildAuditEnvelope,
+        complexityModel: complexityModel,
+        resourcePreview: resourcePreview,
+        variantMetadata: variantMetadata
       };
     }
   ]);
