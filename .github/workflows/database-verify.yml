@@ -1,0 +1,68 @@
+name: Database Pack V3
+
+on:
+  push:
+    branches:
+      - main
+      - complexity-pack-v2
+      - codex/database-pack-v3
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PERSISTENCE_MODE: postgres
+      DATABASE_URL: postgresql://legacyops_app:legacyops_ci@127.0.0.1:5432/legacyops
+      DB_SSL: "false"
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: legacyops
+          POSTGRES_USER: legacyops_app
+          POSTGRES_PASSWORD: legacyops_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U legacyops_app -d legacyops"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate and build application
+        run: |
+          npm run generate
+          npm run build
+
+      - name: Migrate and seed PostgreSQL
+        run: |
+          npm run db:wait
+          npm run db:migrate
+          npm run db:seed
+
+      - name: Run database integration tests
+        run: npm run test:db
+
+      - name: Run database-backed browser smoke test
+        run: npm run e2e:db
+
+      - name: Validate database report
+        run: npm run db:report

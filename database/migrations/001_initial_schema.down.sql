@@ -1,0 +1,16 @@
+DROP VIEW IF EXISTS v_effective_user_permission;
+DROP VIEW IF EXISTS v_feature_record_summary;
+DROP FUNCTION IF EXISTS approve_legacy_record(text, text);
+DROP TABLE IF EXISTS audit_event;
+DROP TABLE IF EXISTS user_role;
+DROP TABLE IF EXISTS app_user;
+DROP TABLE IF EXISTS role_permission;
+DROP TABLE IF EXISTS app_permission;
+DROP TABLE IF EXISTS app_role;
+DROP TABLE IF EXISTS complexity_model;
+DROP TABLE IF EXISTS legacy_record_comment;
+DROP TABLE IF EXISTS legacy_record;
+DROP TABLE IF EXISTS legacy_feature;
+DROP TABLE IF EXISTS legacy_domain;
+DROP FUNCTION IF EXISTS legacy_audit_record_change();
+DROP FUNCTION IF EXISTS legacy_touch_updated_at();

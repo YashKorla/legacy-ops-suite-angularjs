@@ -9,11 +9,16 @@ const port = 4317;
 const baseUrl = `http://127.0.0.1:${port}`;
 
 const chromePaths = [
+  process.env.CHROME_PATH,
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
-];
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser'
+].filter(Boolean);
 
 function waitForServer() {
   return new Promise((resolve, reject) => {
@@ -90,6 +95,41 @@ async function main() {
     await page.click('.variant-modal-approval .legacy-open-modal');
     await page.waitForSelector('.modal-title', { timeout: 10000 });
     await page.click('.modal-footer .btn-default');
+
+    if (process.env.PERSISTENCE_MODE === 'postgres') {
+      const healthResponse = await page.request.get(`${baseUrl}/api/health`);
+      const health = await healthResponse.json();
+      if (health.persistenceMode !== 'postgres' || health.database.status !== 'up') {
+        throw new Error('Database-backed E2E health check failed.');
+      }
+
+      const createResponse = await page.request.post(`${baseUrl}/api/crm/account-profile`, {
+        data: {
+          title: 'Database E2E Persistence Record',
+          owner: 'E2E Modernizer',
+          status: 'draft',
+          amount: 2500,
+          currency: 'USD',
+          region: 'Test',
+          priority: 'High',
+          actor: 'e2e-test'
+        }
+      });
+      if (createResponse.status() !== 201) {
+        throw new Error(`Database-backed E2E create failed with ${createResponse.status()}.`);
+      }
+      const created = await createResponse.json();
+      const persistedResponse = await page.request.get(
+        `${baseUrl}/api/crm/account-profile/${encodeURIComponent(created.id)}`
+      );
+      const persisted = await persistedResponse.json();
+      if (persisted.title !== 'Database E2E Persistence Record') {
+        throw new Error('Database-backed E2E record did not persist.');
+      }
+      await page.request.delete(
+        `${baseUrl}/api/crm/account-profile/${encodeURIComponent(created.id)}`
+      );
+    }
 
     const title = await page.textContent('.workbench-title');
     await browser.close();

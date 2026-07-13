@@ -6,3 +6,7 @@ coverage/
 npm-debug.log*
 yarn-error.log*
 *.log
+.env
+.env.*
+!.env.example
+database/reports/

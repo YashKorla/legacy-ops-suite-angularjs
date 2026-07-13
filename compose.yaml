@@ -1,0 +1,26 @@
+name: legacyops-v3
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: legacyops-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-legacyops}
+      POSTGRES_USER: ${POSTGRES_USER:-legacyops_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-legacyops_dev}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --auth-host=scram-sha-256
+    ports:
+      - "5432:5432"
+    volumes:
+      - legacyops-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-legacyops_app} -d ${POSTGRES_DB:-legacyops}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    shm_size: 128mb
+
+volumes:
+  legacyops-postgres-data:

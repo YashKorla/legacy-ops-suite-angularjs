@@ -9,17 +9,21 @@ Required:
 - Git for Windows
 - Google Chrome or Microsoft Edge
 - PowerShell 5.1 or later
+- WSL 2 and Docker Desktop for PostgreSQL mode
 
 Verified local versions:
 
 - Node.js `v24.18.0`
 - npm `11.16.0`
 - Git `2.55.0.windows.2`
+- WSL `2.7.10.0`
+- Docker Engine `29.6.1`
+- Docker Compose `v5.2.0`
 
 Optional:
 
 - VS Code for editing
-- Docker Desktop only if a future pipeline requires a real database
+- A native PostgreSQL client or database GUI; `docker compose exec` provides the required shell
 
 ## Project Technologies
 
@@ -36,6 +40,8 @@ Development and validation:
 - npm scripts
 - Gulp 4 compatibility wrapper
 - Express mock API server
+- PostgreSQL 18 with the `pg` connection pool
+- Docker Compose, SQL migrations, deterministic fixture import, and JSONB storage
 - Karma and Jasmine unit testing
 - Playwright Core smoke testing against installed Chrome
 - Custom source line-count validator
@@ -49,7 +55,8 @@ Development and validation:
 - `npm run e2e` validates login, dashboard, navigation, and workbench load.
 - `npm run loc` reports at least 75,000 JavaScript source lines under `src/app`.
 - `npm run complexity-report` confirms all V2 UI variants and complexity models are present.
+- `npm run verify:db` validates migrations, seed counts, PostgreSQL API behavior, audit history, and database-backed E2E.
 
 ## Database
 
-Database connectivity is intentionally optional. The default implementation uses a local Express API with deterministic JSON fixtures so the project remains portable and easy to run.
+PostgreSQL is the default V3 runtime. The Express API is the only component with database access. `PERSISTENCE_MODE=fixture` remains supported for fast tests and explicit database-outage scenarios; PostgreSQL mode never falls back silently.
